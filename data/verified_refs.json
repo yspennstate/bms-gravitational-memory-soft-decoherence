@@ -1,0 +1,848 @@
+{
+  "Abbott16GW150914": {
+    "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+    "authors": [
+      "B.\u2009P. Abbott",
+      "R. Abbott",
+      "T.\u2009D. Abbott",
+      "M.\u2009R. Abernathy",
+      "F. Acernese",
+      "K. Ackley",
+      "C. Adams",
+      "T. Adams",
+      "P. Addesso",
+      "R.\u2009X. Adhikari",
+      "V.\u2009B. Adya",
+      "C. Affeldt"
+    ],
+    "n_authors": 1012,
+    "journal": "Physical Review Letters",
+    "volume": "116",
+    "issue": "6",
+    "page": "",
+    "article": "061102",
+    "year": 2016,
+    "doi": "10.1103/physrevlett.116.061102",
+    "verified_via": "Crossref API exact DOI live 2026-12-27"
+  },
+  "Abbott20GW190521": {
+    "title": "GW190521: A Binary Black Hole Merger with a Total Mass of\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mrow>\n                        <mml:mn>150</mml:mn>\n                        <mml:mtext>\u2009</mml:mtext>\n                        <mml:mtext>\u2009</mml:mtext>\n                        <mml:msub>\n                          <mml:mrow>\n                            <mml:mi>M</mml:mi>\n                          </mml:mrow>\n                          <mml:mrow>\n                            <mml:mo stretchy=\"false\">\u2299</mml:mo>\n                          </mml:mrow>\n                        </mml:msub>\n                      </mml:mrow>\n                    </mml:math>",
+    "authors": [
+      "R. Abbott",
+      "T.\u2009D. Abbott",
+      "S. Abraham",
+      "F. Acernese",
+      "K. Ackley",
+      "C. Adams",
+      "R.\u2009X. Adhikari",
+      "V.\u2009B. Adya",
+      "C. Affeldt",
+      "M. Agathos",
+      "K. Agatsuma",
+      "N. Aggarwal"
+    ],
+    "n_authors": 1257,
+    "journal": "Physical Review Letters",
+    "volume": "125",
+    "issue": "10",
+    "page": "",
+    "article": "101102",
+    "year": 2020,
+    "doi": "10.1103/physrevlett.125.101102",
+    "verified_via": "Crossref API exact DOI live 2026-12-27"
+  },
+  "Abbott23GWTC3": {
+    "title": "GWTC-3: Compact Binary Coalescences Observed by LIGO and Virgo during the Second Part of the Third Observing Run",
+    "authors": [
+      "R. Abbott",
+      "T.\u2009D. Abbott",
+      "F. Acernese",
+      "K. Ackley",
+      "C. Adams",
+      "N. Adhikari",
+      "R.\u2009X. Adhikari",
+      "V.\u2009B. Adya",
+      "C. Affeldt",
+      "D. Agarwal",
+      "M. Agathos",
+      "K. Agatsuma"
+    ],
+    "n_authors": 1659,
+    "journal": "Physical Review X",
+    "volume": "13",
+    "issue": "4",
+    "page": "",
+    "article": "041039",
+    "year": 2023,
+    "doi": "10.1103/physrevx.13.041039",
+    "verified_via": "Crossref API exact DOI live 2026-12-27"
+  },
+  "Agazie24NANOGravMem": {
+    "title": "The NANOGrav 12.5 yr Data Set: Search for Gravitational Wave Memory",
+    "authors": [
+      "Gabriella Agazie",
+      "Zaven Arzoumanian",
+      "Paul T. Baker",
+      "Bence B\u00e9csy",
+      "Laura Blecha",
+      "Harsha Blumer",
+      "Adam Brazier",
+      "Paul R. Brook",
+      "Sarah Burke-Spolaor",
+      "Rand Burnette",
+      "Robin Case",
+      "J. Andrew Casey-Clyde"
+    ],
+    "n_authors": 91,
+    "journal": "The Astrophysical Journal",
+    "volume": "963",
+    "issue": "1",
+    "page": "61",
+    "article": "",
+    "year": 2024,
+    "doi": "10.3847/1538-4357/ad0726",
+    "verified_via": "Crossref API exact DOI live 2026-12-27"
+  },
+  "AshtekarBongaKesavan15": {
+    "title": "Asymptotics with a positive cosmological constant: I. Basic framework",
+    "authors": [
+      "Abhay Ashtekar",
+      "B\u00e9atrice Bonga",
+      "Aruna Kesavan"
+    ],
+    "n_authors": 3,
+    "journal": "Classical and Quantum Gravity",
+    "volume": "32",
+    "issue": "2",
+    "page": "025004",
+    "article": "",
+    "year": 2015,
+    "doi": "10.1088/0264-9381/32/2/025004",
+    "verified_via": "Crossref API exact DOI live 2026-12-27"
+  },
+  "AshtekarStreubel81": {
+    "title": "Symplectic geometry of radiative modes and conserved quantities at null infinity",
+    "authors": [
+      "A. Ashtekar",
+      "M. Streubel"
+    ],
+    "n_authors": 2,
+    "journal": "Proceedings of the Royal Society of London. A. Mathematical and Physical Sciences",
+    "volume": "376",
+    "issue": "1767",
+    "page": "585-607",
+    "article": "",
+    "year": 1981,
+    "doi": "10.1098/rspa.1981.0109",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "BieriGarfinkle14": {
+    "title": "Perturbative and gauge invariant treatment of gravitational wave memory",
+    "authors": [
+      "Lydia Bieri",
+      "David Garfinkle"
+    ],
+    "n_authors": 2,
+    "journal": "Physical Review D",
+    "volume": "89",
+    "issue": "8",
+    "page": "",
+    "article": "084039",
+    "year": 2014,
+    "doi": "10.1103/physrevd.89.084039",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "BlanchetDamour92": {
+    "title": "Hereditary effects in gravitational radiation",
+    "authors": [
+      "Luc Blanchet",
+      "Thibault Damour"
+    ],
+    "n_authors": 2,
+    "journal": "Physical Review D",
+    "volume": "46",
+    "issue": "10",
+    "page": "4304-4319",
+    "article": "",
+    "year": 1992,
+    "doi": "10.1103/physrevd.46.4304",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Bondi62": {
+    "title": "Gravitational waves in general relativity, VII. Waves from axi-symmetric isolated system",
+    "authors": [
+      "Hermann Bondi",
+      "M. G. J. Van der Burg",
+      "A. W. K. Metzner"
+    ],
+    "n_authors": 3,
+    "journal": "Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences",
+    "volume": "269",
+    "issue": "1336",
+    "page": "21-52",
+    "article": "",
+    "year": 1962,
+    "doi": "10.1098/rspa.1962.0161",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "BraginskyThorne87": {
+    "title": "Gravitational-wave bursts with memory and experimental prospects",
+    "authors": [
+      "Vladimir B. Braginsky",
+      "Kip S. Thorne"
+    ],
+    "n_authors": 2,
+    "journal": "Nature",
+    "volume": "327",
+    "issue": "6118",
+    "page": "123-125",
+    "article": "",
+    "year": 1987,
+    "doi": "10.1038/327123a0",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Carney17": {
+    "title": "Infrared Quantum Information",
+    "authors": [
+      "Daniel Carney",
+      "Laurent Chaurette",
+      "Dominik Neuenfeld",
+      "Gordon Walter Semenoff"
+    ],
+    "n_authors": 4,
+    "journal": "Physical Review Letters",
+    "volume": "119",
+    "issue": "18",
+    "page": "",
+    "article": "180502",
+    "year": 2017,
+    "doi": "10.1103/physrevlett.119.180502",
+    "verified_via": "Crossref API exact DOI live 2026-12-27"
+  },
+  "CheungLaskyThrane24": {
+    "title": "Does spacetime have memories? Searching for gravitational-wave memory in the third LIGO-Virgo-KAGRA gravitational-wave transient catalogue",
+    "authors": [
+      "Shun Yin Cheung",
+      "Paul D Lasky",
+      "Eric Thrane"
+    ],
+    "n_authors": 3,
+    "journal": "Classical and Quantum Gravity",
+    "volume": "41",
+    "issue": "11",
+    "page": "115010",
+    "article": "",
+    "year": 2024,
+    "doi": "10.1088/1361-6382/ad3ffe",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Christodoulou70": {
+    "title": "Reversible and Irreversible Transformations in Black-Hole Physics",
+    "authors": [
+      "Demetrios Christodoulou"
+    ],
+    "n_authors": 1,
+    "journal": "Physical Review Letters",
+    "volume": "25",
+    "issue": "22",
+    "page": "1596-1597",
+    "article": "",
+    "year": 1970,
+    "doi": "10.1103/physrevlett.25.1596",
+    "verified_via": "Crossref API exact DOI live 2026-12-27"
+  },
+  "Christodoulou91": {
+    "title": "Nonlinear nature of gravitation and gravitational-wave experiments",
+    "authors": [
+      "Demetrios Christodoulou"
+    ],
+    "n_authors": 1,
+    "journal": "Physical Review Letters",
+    "volume": "67",
+    "issue": "12",
+    "page": "1486-1489",
+    "article": "",
+    "year": 1991,
+    "doi": "10.1103/physrevlett.67.1486",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "ChristodoulouKlainerman93": {
+    "title": "The Global Nonlinear Stability of the Minkowski Space (PMS-41)",
+    "authors": [
+      "Demetrios Christodoulou",
+      "Sergiu Klainerman"
+    ],
+    "n_authors": 2,
+    "journal": "",
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "article": "",
+    "year": 1994,
+    "doi": "10.1515/9781400863174",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "CompereOliveriSeraj18": {
+    "title": "The Poincar\u00e9 and BMS flux-balance laws with application to binary systems",
+    "authors": [
+      "Geoffrey Comp\u00e8re",
+      "Roberto Oliveri",
+      "Ali Seraj"
+    ],
+    "n_authors": 3,
+    "journal": "Journal of High Energy Physics",
+    "volume": "2020",
+    "issue": "10",
+    "page": "",
+    "article": "116",
+    "year": 2020,
+    "doi": "10.1007/jhep10(2020)116",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "DanielsonSatishchandranWald22": {
+    "title": "Gravitationally mediated entanglement: Newtonian field versus gravitons",
+    "authors": [
+      "Daine L. Danielson",
+      "Gautam Satishchandran",
+      "Robert M. Wald"
+    ],
+    "n_authors": 3,
+    "journal": "Physical Review D",
+    "volume": "105",
+    "issue": "8",
+    "page": "",
+    "article": "086001",
+    "year": 2022,
+    "doi": "10.1103/physrevd.105.086001",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "DanielsonSatishchandranWald23": {
+    "title": "Killing horizons decohere quantum superpositions",
+    "authors": [
+      "Daine L. Danielson",
+      "Gautam Satishchandran",
+      "Robert M. Wald"
+    ],
+    "n_authors": 3,
+    "journal": "Physical Review D",
+    "volume": "108",
+    "issue": "2",
+    "page": "",
+    "article": "025007",
+    "year": 2023,
+    "doi": "10.1103/physrevd.108.025007",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Favata09": {
+    "title": "NONLINEAR GRAVITATIONAL-WAVE MEMORY FROM BINARY BLACK HOLE MERGERS",
+    "authors": [
+      "Marc Favata"
+    ],
+    "n_authors": 1,
+    "journal": "The Astrophysical Journal",
+    "volume": "696",
+    "issue": "2",
+    "page": "L159-L162",
+    "article": "",
+    "year": 2009,
+    "doi": "10.1088/0004-637x/696/2/l159",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Favata09PRD": {
+    "title": "Post-Newtonian corrections to the gravitational-wave memory for quasicircular, inspiralling compact binaries",
+    "authors": [
+      "Marc Favata"
+    ],
+    "n_authors": 1,
+    "journal": "Physical Review D",
+    "volume": "80",
+    "issue": "2",
+    "page": "",
+    "article": "024002",
+    "year": 2009,
+    "doi": "10.1103/physrevd.80.024002",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Favata10": {
+    "title": "The gravitational-wave memory effect",
+    "authors": [
+      "Marc Favata"
+    ],
+    "n_authors": 1,
+    "journal": "Classical and Quantum Gravity",
+    "volume": "27",
+    "issue": "8",
+    "page": "084036",
+    "article": "",
+    "year": 2010,
+    "doi": "10.1088/0264-9381/27/8/084036",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "FlanaganHughes98": {
+    "title": "Measuring gravitational waves from binary black hole coalescences. I. Signal to noise for inspiral, merger, and ringdown",
+    "authors": [
+      "\u00c9anna \u00c9. Flanagan",
+      "Scott A. Hughes"
+    ],
+    "n_authors": 2,
+    "journal": "Physical Review D",
+    "volume": "57",
+    "issue": "8",
+    "page": "4535-4565",
+    "article": "",
+    "year": 1998,
+    "doi": "10.1103/physrevd.57.4535",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "FlanaganNichols17": {
+    "title": "Conserved charges of the extended Bondi-Metzner-Sachs algebra",
+    "authors": [
+      "\u00c9anna \u00c9. Flanagan",
+      "David A. Nichols"
+    ],
+    "n_authors": 2,
+    "journal": "Physical Review D",
+    "volume": "95",
+    "issue": "4",
+    "page": "",
+    "article": "044002",
+    "year": 2017,
+    "doi": "10.1103/physrevd.95.044002",
+    "verified_via": "Crossref API exact DOI live 2026-12-27"
+  },
+  "Goldberg67": {
+    "title": "Spin-\n                    <i>s</i>\n                    Spherical Harmonics and \u00f0",
+    "authors": [
+      "J. N. Goldberg",
+      "A. J. Macfarlane",
+      "E. T. Newman",
+      "F. Rohrlich",
+      "E. C. G. Sudarshan"
+    ],
+    "n_authors": 5,
+    "journal": "Journal of Mathematical Physics",
+    "volume": "8",
+    "issue": "11",
+    "page": "2155-2161",
+    "article": "",
+    "year": 1967,
+    "doi": "10.1063/1.1705135",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "GrantNichols23": {
+    "title": "Outlook for detecting the gravitational-wave displacement and spin memory effects with current and future gravitational-wave detectors",
+    "authors": [
+      "Alexander M. Grant",
+      "David A. Nichols"
+    ],
+    "n_authors": 2,
+    "journal": "Physical Review D",
+    "volume": "107",
+    "issue": "6",
+    "page": "",
+    "article": "064056",
+    "year": 2023,
+    "doi": "10.1103/physrevd.107.064056",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Hawking71": {
+    "title": "Gravitational Radiation from Colliding Black Holes",
+    "authors": [
+      "S. W. Hawking"
+    ],
+    "n_authors": 1,
+    "journal": "Physical Review Letters",
+    "volume": "26",
+    "issue": "21",
+    "page": "1344-1346",
+    "article": "",
+    "year": 1971,
+    "doi": "10.1103/physrevlett.26.1344",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "HawkingPerryStrominger16": {
+    "title": "Soft Hair on Black Holes",
+    "authors": [
+      "Stephen W. Hawking",
+      "Malcolm J. Perry",
+      "Andrew Strominger"
+    ],
+    "n_authors": 3,
+    "journal": "Physical Review Letters",
+    "volume": "116",
+    "issue": "23",
+    "page": "",
+    "article": "231301",
+    "year": 2016,
+    "doi": "10.1103/physrevlett.116.231301",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Hild11ET": {
+    "title": "Sensitivity studies for third-generation gravitational wave observatories",
+    "authors": [
+      "S Hild",
+      "M Abernathy",
+      "F Acernese",
+      "P Amaro-Seoane",
+      "N Andersson",
+      "K Arun",
+      "F Barone",
+      "B Barr",
+      "M Barsuglia",
+      "M Beker",
+      "N Beveridge",
+      "S Birindelli"
+    ],
+    "n_authors": 139,
+    "journal": "Classical and Quantum Gravity",
+    "volume": "28",
+    "issue": "9",
+    "page": "094013",
+    "article": "",
+    "year": 2011,
+    "doi": "10.1088/0264-9381/28/9/094013",
+    "verified_via": "Crossref API exact DOI live 2026-12-27"
+  },
+  "Hubner20": {
+    "title": "Measuring gravitational-wave memory in the first LIGO/Virgo gravitational-wave transient catalog",
+    "authors": [
+      "Moritz H\u00fcbner",
+      "Colm Talbot",
+      "Paul D. Lasky",
+      "Eric Thrane"
+    ],
+    "n_authors": 4,
+    "journal": "Physical Review D",
+    "volume": "101",
+    "issue": "2",
+    "page": "",
+    "article": "023011",
+    "year": 2020,
+    "doi": "10.1103/physrevd.101.023011",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Hubner21": {
+    "title": "Memory remains undetected: Updates from the second LIGO/Virgo gravitational-wave transient catalog",
+    "authors": [
+      "Moritz H\u00fcbner",
+      "Paul Lasky",
+      "Eric Thrane"
+    ],
+    "n_authors": 3,
+    "journal": "Physical Review D",
+    "volume": "104",
+    "issue": "2",
+    "page": "",
+    "article": "023004",
+    "year": 2021,
+    "doi": "10.1103/physrevd.104.023004",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "KudlerFlamSatishchandranWald24": {
+    "title": "How to minimize the decoherence caused by black holes",
+    "authors": [
+      "Daine L. Danielson",
+      "Jonah Kudler-Flam",
+      "Gautam Satishchandran",
+      "Robert M. Wald"
+    ],
+    "n_authors": 4,
+    "journal": "Physical Review D",
+    "volume": "112",
+    "issue": "2",
+    "page": "",
+    "article": "025012",
+    "year": 2025,
+    "doi": "10.1103/67vv-km43",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Lasky16": {
+    "title": "Detecting Gravitational-Wave Memory with LIGO: Implications of GW150914",
+    "authors": [
+      "Paul D. Lasky",
+      "Eric Thrane",
+      "Yuri Levin",
+      "Jonathan Blackman",
+      "Yanbei Chen"
+    ],
+    "n_authors": 5,
+    "journal": "Physical Review Letters",
+    "volume": "117",
+    "issue": "6",
+    "page": "",
+    "article": "061102",
+    "year": 2016,
+    "doi": "10.1103/physrevlett.117.061102",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Mitman20": {
+    "title": "Computation of displacement and spin gravitational memory in numerical relativity",
+    "authors": [
+      "Keefe Mitman",
+      "Jordan Moxon",
+      "Mark A. Scheel",
+      "Saul A. Teukolsky",
+      "Michael Boyle",
+      "Nils Deppe",
+      "Lawrence E. Kidder",
+      "William Throwe"
+    ],
+    "n_authors": 8,
+    "journal": "Physical Review D",
+    "volume": "102",
+    "issue": "10",
+    "page": "",
+    "article": "104007",
+    "year": 2020,
+    "doi": "10.1103/physrevd.102.104007",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Mitman24Review": {
+    "title": "A review of gravitational memory and BMS frame fixing in numerical relativity",
+    "authors": [
+      "Keefe Mitman",
+      "Michael Boyle",
+      "Leo C Stein",
+      "Nils Deppe",
+      "Lawrence E Kidder",
+      "Jordan Moxon",
+      "Harald P Pfeiffer",
+      "Mark A Scheel",
+      "Saul A Teukolsky",
+      "William Throwe",
+      "Nils L Vu"
+    ],
+    "n_authors": 11,
+    "journal": "Classical and Quantum Gravity",
+    "volume": "41",
+    "issue": "22",
+    "page": "223001",
+    "article": "",
+    "year": 2024,
+    "doi": "10.1088/1361-6382/ad83c2",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "NewmanPenrose66": {
+    "title": "Note on the Bondi-Metzner-Sachs Group",
+    "authors": [
+      "E. T. Newman",
+      "R. Penrose"
+    ],
+    "n_authors": 2,
+    "journal": "Journal of Mathematical Physics",
+    "volume": "7",
+    "issue": "5",
+    "page": "863-870",
+    "article": "",
+    "year": 1966,
+    "doi": "10.1063/1.1931221",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Nichols17": {
+    "title": "Spin memory effect for compact binaries in the post-Newtonian approximation",
+    "authors": [
+      "David A. Nichols"
+    ],
+    "n_authors": 1,
+    "journal": "Physical Review D",
+    "volume": "95",
+    "issue": "8",
+    "page": "",
+    "article": "084048",
+    "year": 2017,
+    "doi": "10.1103/physrevd.95.084048",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Nichols18": {
+    "title": "Center-of-mass angular momentum and memory effect in asymptotically flat spacetimes",
+    "authors": [
+      "David A. Nichols"
+    ],
+    "n_authors": 1,
+    "journal": "Physical Review D",
+    "volume": "98",
+    "issue": "6",
+    "page": "",
+    "article": "064032",
+    "year": 2018,
+    "doi": "10.1103/physrevd.98.064032",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "PasterskiStromingerZhiboedov16": {
+    "title": "New gravitational memories",
+    "authors": [
+      "Sabrina Pasterski",
+      "Andrew Strominger",
+      "Alexander Zhiboedov"
+    ],
+    "n_authors": 3,
+    "journal": "Journal of High Energy Physics",
+    "volume": "2016",
+    "issue": "12",
+    "page": "",
+    "article": "53",
+    "year": 2016,
+    "doi": "10.1007/jhep12(2016)053",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "PetersMathews63": {
+    "title": "Gravitational Radiation from Point Masses in a Keplerian Orbit",
+    "authors": [
+      "P. C. Peters",
+      "J. Mathews"
+    ],
+    "n_authors": 2,
+    "journal": "Physical Review",
+    "volume": "131",
+    "issue": "1",
+    "page": "435-440",
+    "article": "",
+    "year": 1963,
+    "doi": "10.1103/physrev.131.435",
+    "verified_via": "Crossref API exact DOI live 2026-12-27"
+  },
+  "RobsonCornishLiu19": {
+    "title": "The construction and use of LISA sensitivity curves",
+    "authors": [
+      "Travis Robson",
+      "Neil J Cornish",
+      "Chang Liu"
+    ],
+    "n_authors": 3,
+    "journal": "Classical and Quantum Gravity",
+    "volume": "36",
+    "issue": "10",
+    "page": "105011",
+    "article": "",
+    "year": 2019,
+    "doi": "10.1088/1361-6382/ab1101",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Sachs62": {
+    "title": "Gravitational waves in general relativity VIII. Waves in asymptotically flat space-time",
+    "authors": [
+      "R. K. : Sachs"
+    ],
+    "n_authors": 1,
+    "journal": "Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences",
+    "volume": "270",
+    "issue": "1340",
+    "page": "103-126",
+    "article": "",
+    "year": 1962,
+    "doi": "10.1098/rspa.1962.0206",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Strominger14": {
+    "title": "On BMS invariance of gravitational scattering",
+    "authors": [
+      "Andrew Strominger"
+    ],
+    "n_authors": 1,
+    "journal": "Journal of High Energy Physics",
+    "volume": "2014",
+    "issue": "7",
+    "page": "",
+    "article": "152",
+    "year": 2014,
+    "doi": "10.1007/jhep07(2014)152",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "StromingerZhiboedov16": {
+    "title": "Gravitational memory, BMS supertranslations and soft theorems",
+    "authors": [
+      "Andrew Strominger",
+      "Alexander Zhiboedov"
+    ],
+    "n_authors": 2,
+    "journal": "Journal of High Energy Physics",
+    "volume": "2016",
+    "issue": "1",
+    "page": "",
+    "article": "86",
+    "year": 2016,
+    "doi": "10.1007/jhep01(2016)086",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Sun23PTAMem": {
+    "title": "Implementation of an Efficient Bayesian Search for Gravitational-wave Bursts with Memory in Pulsar Timing Array Data",
+    "authors": [
+      "Jerry Sun",
+      "Paul T. Baker",
+      "Aaron D. Johnson",
+      "Dustin R. Madison",
+      "Xavier Siemens"
+    ],
+    "n_authors": 5,
+    "journal": "The Astrophysical Journal",
+    "volume": "951",
+    "issue": "2",
+    "page": "121",
+    "article": "",
+    "year": 2023,
+    "doi": "10.3847/1538-4357/acd2cc",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Thorne92": {
+    "title": "Gravitational-wave bursts with memory: The Christodoulou effect",
+    "authors": [
+      "Kip S. Thorne"
+    ],
+    "n_authors": 1,
+    "journal": "Physical Review D",
+    "volume": "45",
+    "issue": "2",
+    "page": "520-524",
+    "article": "",
+    "year": 1992,
+    "doi": "10.1103/physrevd.45.520",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "WaldZoupas00": {
+    "title": "General definition of \u201cconserved quantities\u201d in general relativity and other theories of gravity",
+    "authors": [
+      "Robert M. Wald",
+      "Andreas Zoupas"
+    ],
+    "n_authors": 2,
+    "journal": "Physical Review D",
+    "volume": "61",
+    "issue": "8",
+    "page": "",
+    "article": "084027",
+    "year": 2000,
+    "doi": "10.1103/physrevd.61.084027",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "Weinberg65": {
+    "title": "Infrared Photons and Gravitons",
+    "authors": [
+      "Steven Weinberg"
+    ],
+    "n_authors": 1,
+    "journal": "Physical Review",
+    "volume": "140",
+    "issue": "2B",
+    "page": "B516-B524",
+    "article": "",
+    "year": 1965,
+    "doi": "10.1103/physrev.140.b516",
+    "verified_via": "Crossref API live 2026-12-27"
+  },
+  "WisemanWill91": {
+    "title": "Christodoulou's nonlinear gravitational-wave memory: Evaluation in the quadrupole approximation",
+    "authors": [
+      "Alan G. Wiseman",
+      "Clifford M. Will"
+    ],
+    "n_authors": 2,
+    "journal": "Physical Review D",
+    "volume": "44",
+    "issue": "10",
+    "page": "R2945-R2949",
+    "article": "",
+    "year": 1991,
+    "doi": "10.1103/physrevd.44.r2945",
+    "verified_via": "Crossref API live 2026-12-27"
+  }
+}

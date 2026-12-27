@@ -1,0 +1,957 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\scri}{\mathscr{I}^+}
+\newcommand{\mem}{\mathrm{mem}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\rms}{\mathrm{rms}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\IR}{\mathrm{IR}}
+\newcommand{\Pl}{\mathrm{Pl}}
+\newcommand{\AS}{\mathrm{AS}}
+\newcommand{\BBH}{\mathrm{BBH}}
+\newcommand{\coh}{\mathrm{coh}}
+\newcommand{\incoh}{\mathrm{incoh}}
+\newcommand{\quadt}{\mathrm{quad}}
+\newcommand{\low}{\mathrm{low}}
+\newcommand{\flatn}{\mathrm{flat}}
+\newcommand{\imp}{\mathrm{imp}}
+\newcommand{\vel}{\mathrm{vel}}
+\newcommand{\STF}{\mathrm{STF}}
+\newcommand{\even}{\mathrm{even}}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\spin}{\mathrm{spin}}
+
+\title{Sharp Spectral Theory of Christodoulou Gravitational-Wave Memory, BMS Soft-Graviton Decoherence, and Finite-Band Interferometric Observability}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Christodoulou's nonlinear gravitational-wave memory maps radiated energy flux on $S^2$ into permanent asymptotic shear, linking Bondi--Metzner--Sachs (BMS) supertranslations, soft-graviton decoherence, and interferometric detection. We prove five exact sets of bounds and identities. First, from the spin-weighted harmonic diagonalization of the Christodoulou operator we derive telescoping Parseval sums yielding sharp $L^2(S^2)$ energy-to-memory ceilings $64\pi/3$ (universal) and $16\pi$ (zero-recoil), with Favata's quasi-circular binary black-hole waveform attaining $10801/211680\approx 5.10\%$ of the universal ceiling. Second, we evaluate the Christodoulou Gram kernel in closed form as $G(\gamma)=\frac{1}{3}-\frac{1}{6}u+u\ln u$ ($u=\sin^2(\gamma/2)$), giving $G_{\mathrm{even}}=\frac{1}{4}-\frac{1}{2}H_2(u)$ and exact Lambert-$W$ cancellation angles, alongside a sharp $L^2$ spin-memory operator norm $1/2$. Third, we prove an exact Frullani infrared separation ($\tau_{\mathrm{eff}}/\tau=e^{\gamma_E/2},\pi/e,2e^{\gamma_E}$), Planck-scale decoherence ceilings, and an all-velocity linear-memory norm $I_{\mathrm{vel}}(\beta)$. Fourth, we prove an exact Bernoulli SNR roll-off $x/(e^x-1)$ and Le~Cam $\chi^2$ stacking floor. Fifth, Hawking's area bound yields thermodynamic memory ceilings benchmarked on GW150914, GW190521, and LISA mergers.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Gravitational waves carry energy and momentum to future null infinity $\scri$, generating a permanent nonlinear displacement of freely falling inertial detectors even after the oscillatory burst has passed. Building on the asymptotic BMS symmetry structure of Bondi, van~der~Burg, Metzner, and Sachs \cite{Bondi62,Sachs62,NewmanPenrose66,AshtekarStreubel81} and on the linear memory of unbound or recoiling masses \cite{BraginskyThorne87}, Christodoulou \cite{Christodoulou91,ChristodoulouKlainerman93} proved that the radiated gravitational-wave energy flux itself sources a permanent asymptotic shear change. Wiseman and Will \cite{WisemanWill91}, Blanchet and Damour \cite{BlanchetDamour92}, and Thorne \cite{Thorne92} recast Christodoulou's integral into the transverse-traceless angular kernel on the two-sphere, and Favata \cite{Favata09,Favata09PRD,Favata10} derived the resulting $(2,\pm 2)$-dominated angular waveform for coalescing binary black holes (later refined through full numerical relativity and BMS frame fixing \cite{Mitman20,Mitman24Review}). Subsequent work established an exact infrared equivalence linking Weinberg's soft graviton theorem \cite{Weinberg65}, BMS supertranslation flux-balance laws \cite{WaldZoupas00,Strominger14,StromingerZhiboedov16,FlanaganNichols17}, black-hole soft hair \cite{HawkingPerryStrominger16}, subleading magnetic-parity spin and center-of-mass memories \cite{PasterskiStromingerZhiboedov16,Nichols17,Nichols18,CompereOliveriSeraj18}, and perturbative gauge-invariant formulations \cite{BieriGarfinkle14} (with cosmological-constant subtleties analyzed in \cite{AshtekarBongaKesavan15}).
+
+The same permanent memory field governs two concrete physical frontiers. In quantum gravity, Carney, Chaurette, Neuenfeld, and Semenoff \cite{Carney17} and Danielson, Satishchandran, and Wald \cite{DanielsonSatishchandranWald22,DanielsonSatishchandranWald23,KudlerFlamSatishchandranWald24} showed that radiative branches carrying distinct gravitational memories emit soft gravitons whose one-particle Ashtekar--Streubel norm diverges logarithmically in the infrared, irreversibly decohering macroscopic quantum superpositions at a rate set directly by the $L^2(S^2)$ memory norm. In observational astrophysics, searches in LIGO--Virgo--KAGRA catalogs \cite{Abbott16GW150914,Abbott20GW190521,Abbott23GWTC3} by Lasky et al.\ \cite{Lasky16}, H\"ubner et al.\ \cite{Hubner20,Hubner21}, and Cheung, Lasky, and Thrane \cite{CheungLaskyThrane24}—as well as pulsar timing array searches \cite{Sun23PTAMem,Agazie24NANOGravMem} and third-generation and space-based forecasts \cite{Hild11ET,RobsonCornishLiu19,GrantNichols23}—face two structural obstacles: finite low-frequency detector cutoffs that exponentially attenuate slow high-mass memory rises, and unknown binary inclination/polarization signs that degrade catalog stacking.
+
+Despite this extensive literature, five sharp analytical questions remained open:
+\begin{enumerate}
+\item While the multipole scaling $[(\ell-1)\ell(\ell+1)(\ell+2)]^{-1/2}$ of the celestial inverse $\bar{\eth}^2\eth^2$ operator is classical \cite{NewmanPenrose66,Goldberg67,StromingerZhiboedov16,Mitman24Review} and Favata \cite{Favata09,Favata10} derived the quasi-circular $(2,\pm 2)$ angular waveform, what are the exact sharp universal and zero-recoil $L^2(S^2)$ energy-to-memory ceilings over all nonnegative radiation measures, and what exact fraction of the universal ceiling do quasi-circular binary black-hole mergers realize?
+\item Does the two-burst Christodoulou Gram inner product admit an exact elementary closed form on $S^2$, what angles separate constructive from destructive two-burst interference, and what is the sharp $L^2$ operator norm of the magnetic-parity spin-memory map?
+\item How does the infrared logarithm of the Ashtekar--Streubel soft-graviton norm separate exactly from pulse-shape ultraviolet details, what sharp Planck-scale ceilings bound nonlinear-memory decoherence, and what exact closed-form integral interpolates linear-memory decoherence from the non-relativistic quadrupole regime to the ultra-relativistic null ceiling?
+\item What exact closed-form roll-off governs finite-band matched-filter memory SNR for a smooth $\tanh$ rise, and what unconditional information-theoretic sample-size penalty separates unknown-sign incoherent catalog stacking from sign-resolved coherent stacking?
+\item Combining the classical Christodoulou--Hawking area bound \cite{Christodoulou70,Hawking71} with the sharp $L^2(S^2)$ memory ceilings, what universal thermodynamic ceiling constrains binary black-hole memory, and how do these exact roll-off and stacking laws organize published GW150914, GW190521, and LISA supermassive merger benchmarks?
+\end{enumerate}
+
+Five main theorems answer these questions analytically, accompanied by double-precision quadrature and Monte Carlo checks across $12$ vector figures and $65$-digit \texttt{python-flint} ARB interval-arithmetic certifications of every closed-form integral, sum, and root.
+
+\subsection{Asymptotic conventions and spin-weighted calculus on $S^2$}\label{sec:setup}
+
+Let $(S^2, q_{AB})$ \leavevmode\phantomsection\label{nt:S2}be the unit round two-sphere with Levi-Civita covariant derivative $D_A$, scalar Laplacian $\Delta_{S^2} := q^{AB} D_A D_B$ \leavevmode\phantomsection\label{nt:LapS2}, area two-form $\epsilon_{AB}$ \leavevmode\phantomsection\label{nt:epsAB}, and area element $d\Omega = \sin\theta\,d\theta\,d\phi$ \leavevmode\phantomsection\label{nt:dOmega}. At every unit direction $\hat{n}\in S^2$ \leavevmode\phantomsection\label{nt:nhat}away from the poles, let $\hat{\theta}, \hat{\phi}$ \leavevmode\phantomsection\label{nt:thph}be the standard orthonormal spherical tangent basis and define the complex null dyad \leavevmode\phantomsection\label{nt:mbar}
+\begin{equation}\label{eq:dyad_def}
+m^A := \frac{1}{\sqrt{2}}(\hat{\theta}^A + i\hat{\phi}^A),\qquad
+\bar{m}^A := \frac{1}{\sqrt{2}}(\hat{\theta}^A - i\hat{\phi}^A),
+\end{equation}
+so that $q_{AB} = m_A \bar{m}_B + \bar{m}_A m_B$, $m_A \bar{m}^A = 1$, and $m_A m^A = 0$. The symmetric trace-free polarization basis tensors \leavevmode\phantomsection\label{nt:epex}$e^+_{AB} := \hat{\theta}_A\hat{\theta}_B - \hat{\phi}_A\hat{\phi}_B$ and $e^\times_{AB} := \hat{\theta}_A\hat{\phi}_B + \hat{\phi}_A\hat{\theta}_B$ satisfy $\bar{m}^A \bar{m}^B = \frac{1}{2}(e_+^{AB} - i e_\times^{AB})$. For any real symmetric trace-free (STF) tensor field $h_{AB} = h_+ e^+_{AB} + h_\times e^\times_{AB}$ on $S^2$, its complex spin-weight $-2$ scalar projection is \leavevmode\phantomsection\label{nt:hspin}
+\begin{equation}\label{eq:h_complex_def}
+h := \bar{m}^A \bar{m}^B h_{AB} = h_+ - i h_\times,\qquad
+h_{AB} h^{AB} = 2(h_+^2 + h_\times^2) = 2|h|^2.
+\end{equation}
+At future null infinity $\scri \cong \R_u \times S^2$ \leavevmode\phantomsection\label{nt:scri}with Bondi retarded time $u\in\R$ \leavevmode\phantomsection\label{nt:ubondi}, the transverse-traceless strain at luminosity distance $r$ \leavevmode\phantomsection\label{nt:rlum}has asymptotic expansion $h_{AB}(u,\hat{n}) = r^{-1} C_{AB}(u,\hat{n}) + O(r^{-2})$ in terms of the Bondi shear $C_{AB}$ \leavevmode\phantomsection\label{nt:CAB}, with Bondi news tensor $N_{AB} := \partial_u C_{AB}$ \leavevmode\phantomsection\label{nt:NAB}and permanent asymptotic shear change $\Delta C_{AB}(\hat{n}) := C_{AB}(+\infty,\hat{n}) - C_{AB}(-\infty,\hat{n})$ (complex projection $\Delta C = \bar{m}^A\bar{m}^B\Delta C_{AB}$, permanent strain $h_\mem = r^{-1}\Delta C$).
+
+Throughout, $Y_{\ell m}$ \leavevmode\phantomsection\label{nt:Ylm}denotes the orthonormal scalar spherical harmonics ($\Delta_{S^2} Y_{\ell m} = -\ell(\ell+1)Y_{\ell m}$), $P_\ell$ \leavevmode\phantomsection\label{nt:Pl}denotes the degree-$\ell$ Legendre polynomial ($P_\ell(1)=1$), and ${}_{-2}Y_{\ell m}$ \leavevmode\phantomsection\label{nt:sYlm}denotes the orthonormal spin-weight $-2$ spherical harmonics of Newman--Penrose and Goldberg et al.\ \cite{NewmanPenrose66,Goldberg67}, normalized in $L^2(S^2,d\Omega)$ with zonal specialization
+\begin{equation}\label{eq:sY_zonal}
+{}_{-2}Y_{\ell 0}(\theta) = \sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell-2)!}{(\ell+2)!}}\,(1-\cos^2\theta)\,P_\ell''(\cos\theta),\qquad \ell\ge 2.
+\end{equation}
+Given a finite nonnegative Borel radiation-energy measure $\mathcal{F}$ \leavevmode\phantomsection\label{nt:Fflux}on $S^2$ with total radiated energy $E_\rad := \int_{S^2} d\mathcal{F}(\hat{n}')$ \leavevmode\phantomsection\label{nt:Erad}(written $d\mathcal{F}(\hat{n}') = \frac{dE_\rad}{d\Omega'}(\hat{n}')\,d\Omega'$ for smooth fluxes), the Christodoulou--Thorne nonlinear displacement memory \cite{Christodoulou91,Thorne92} is
+\begin{equation}\label{eq:christodoulou_h}
+h_\mem(\hat{n}) = \frac{4G}{c^4 r}\,(\mathcal{K}\mathcal{F})(\hat{n}),\qquad
+(\mathcal{K}\mathcal{F})(\hat{n}) := \int_{S^2} \frac{\bigl(\hat{n}'\cdot\bar{\mathbf{m}}(\hat{n})\bigr)^2}{1 - \hat{n}\cdot\hat{n}'}\,d\mathcal{F}(\hat{n}'),
+\end{equation}
+where $G$ is Newton's constant, $c$ is the speed of light, $\hbar$ is the reduced Planck constant, $E_\Pl := \sqrt{\hbar c^5/G}$ \leavevmode\phantomsection\label{nt:EPl}is the Planck energy, and $\mathcal{K}$ \leavevmode\phantomsection\label{nt:Kop}is the dimensionless Christodoulou angular integral operator. We write $\|g\|_{L^2(S^2)} := (\int_{S^2}|g|^2\,d\Omega)^{1/2}$ and $\|g\|_\rms := (4\pi)^{-1/2}\|g\|_{L^2(S^2)}$ \leavevmode\phantomsection\label{nt:hrms}for the sky-averaged root-mean-square norm.
+
+\section{Spectral Diagonalization and Sharp Energy-to-Memory Ceilings}\label{sec:spectral}
+
+We first diagonalize the Christodoulou integral operator $\mathcal{K}$ in \eqref{eq:christodoulou_h} explicitly on spherical harmonics and extract sharp $L^2(S^2)$ energy-to-memory ceilings over all nonnegative radiation measures.
+
+\begin{lemma}[Exact zonal Legendre-derivative identity]\label{lem:jl4}
+For every integer $\ell\ge 2$,
+\begin{equation}\label{eq:jl4_id}
+J_\ell := \int_{-1}^{1} (1+x)(1-x^2)\,P_\ell''(x)\,dx = 4.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Using the cubic polynomial $q(s) = (1+s)(1-s^2) = 1 + s - s^2 - s^3$, we have $q(\pm 1) = 0$, $q'(s) = 1 - 2s - 3s^2$, and $q''(s) = -2 - 6s$. Integrating by parts twice on $[-1,1]$ yields
+\begin{align*}
+J_\ell &= \bigl[q(s)P_\ell'(s)\bigr]_{-1}^{1} - \int_{-1}^{1} q'(s)P_\ell'(s)\,ds
+= -\bigl[q'(s)P_\ell(s)\bigr]_{-1}^{1} + \int_{-1}^{1} q''(s)P_\ell(s)\,ds.
+\end{align*}
+Since $q''(s) = -2 P_0(s) - 6 P_1(s)$ is orthogonal to $P_\ell$ for every $\ell\ge 2$, the remaining integral vanishes identically. Evaluating the boundary term using $q'(1) = -4$, $q'(-1) = 0$, and $P_\ell(1) = 1$ gives $J_\ell = -(-4\cdot 1 - 0) = 4$.
+\end{proof}
+
+\begin{theorem}[Spectral theory and sharp ceilings of the Christodoulou operator]\label{thm:spectral_ceilings}
+Let $\mathcal{K}$ be the Christodoulou integral operator \eqref{eq:christodoulou_h}. Then:
+\begin{enumerate}
+\item \emph{Exact spectral diagonalization.} Recovering the classical celestial $\bar{\eth}^2\eth^2$ multipole spectrum \cite{NewmanPenrose66,Goldberg67,StromingerZhiboedov16}, on $L^2(S^2)$ the operator $\mathcal{K}$ annihilates the $\ell=0,1$ subspace and maps every spherical harmonic $Y_{\ell m}$ ($\ell\ge 2$, $|m|\le\ell$) to
+\begin{equation}\label{eq:K_eigenvalues}
+(\mathcal{K}Y_{\ell m})(\hat{n}) = \kappa_\ell\,{}_{-2}Y_{\ell m}(\hat{n}),\qquad
+\kappa_\ell := \frac{4\pi}{\sqrt{(\ell-1)\ell(\ell+1)(\ell+2)}}.
+\end{equation}
+In particular, $\mathcal{K}$ is Hilbert--Schmidt from $L^2(S^2)$ to $L^2_{\spin=-2}(S^2)$ with operator norm $\|\mathcal{K}\|_{L^2\to L^2} = \kappa_2 = \pi\sqrt{2/3}$ and exact Hilbert--Schmidt norm squared
+\begin{equation}\label{eq:K_hs_norm}
+\|\mathcal{K}\|_{\mathrm{HS}}^2 = \sum_{\ell=2}^\infty (2\ell+1)\kappa_\ell^2 = \frac{16\pi^2}{3}.
+\end{equation}
+\item \emph{Exact telescoping Parseval sums.} For every $L\ge 2$ (and $L=2K$ for the even parity sum),
+\begin{align}
+\sum_{\ell=2}^{L} \frac{2\ell+1}{(\ell-1)\ell(\ell+1)(\ell+2)} &= \frac{1}{3} - \frac{1}{2L(L+1)} - \frac{1}{2(L+1)(L+2)} \;\xrightarrow{L\to\infty}\; \frac{1}{3}, \label{eq:tel_all}\\
+\sum_{k=1}^{K} \frac{4k+1}{(2k-1)(2k)(2k+1)(2k+2)} &= \frac{1}{4} - \frac{1}{2(2K+1)} + \frac{1}{2(2K+2)} \;\xrightarrow{K\to\infty}\; \frac{1}{4}, \label{eq:tel_even}
+\end{align}
+and consequently the odd-$\ell$ sum converges to $\frac{1}{3} - \frac{1}{4} = \frac{1}{12}$.
+\item \emph{Sharp universal and zero-recoil $L^2(S^2)$ ceilings.} For every finite nonnegative Borel radiation measure $\mathcal{F}$ on $S^2$ of total energy $E_\rad = \mathcal{F}(S^2) \ge 0$,
+\begin{equation}\label{eq:univ_ceiling}
+\|\mathcal{K}\mathcal{F}\|_{L^2(S^2)}^2 \le \frac{4\pi}{3}\,E_\rad^2,\qquad
+\|h_\mem\|_{L^2(S^2)}^2 \le \frac{64\pi}{3}\left(\frac{G E_\rad}{c^4 r}\right)^2,\qquad
+\|h_\mem\|_\rms \le \sqrt{\frac{16}{3}}\,\frac{G E_\rad}{c^4 r},
+\end{equation}
+with equality if and only if $\mathcal{F} = E_\rad \delta_{\hat{n}_0}$ is a single collimated null burst along some $\hat{n}_0\in S^2$ (giving $|h_\mem(\theta)| = \frac{2GE_\rad}{c^4 r}(1+\cos\theta)$, maximum $\frac{4GE_\rad}{c^4 r}$). If in addition $\mathcal{F}$ is parity-even ($\mathcal{F}(-A)=\mathcal{F}(A)$, so all odd multipoles and linear-momentum recoil vanish), then
+\begin{equation}\label{eq:even_ceiling}
+\|\mathcal{K}\mathcal{F}\|_{L^2(S^2)}^2 \le \pi E_\rad^2,\qquad
+\|h_\mem\|_{L^2(S^2)}^2 \le 16\pi\left(\frac{G E_\rad}{c^4 r}\right)^2,\qquad
+\|h_\mem\|_\rms \le 2\,\frac{G E_\rad}{c^4 r},
+\end{equation}
+with equality if and only if $\mathcal{F} = \frac{1}{2}E_\rad(\delta_{\hat{n}_0} + \delta_{-\hat{n}_0})$ is an antipodal pair of equal null bursts (giving constant modulus $|h_\mem(\hat{n})| = \frac{2GE_\rad}{c^4 r}$ on $S^2\setminus\{\pm\hat{n}_0\}$).
+\item \emph{Exact quasi-circular binary black-hole efficiency.} For the Peters--Mathews / Favata $(2,\pm 2)$-dominated quasi-circular radiation flux $\mathcal{F}_\BBH(\theta') = \frac{5E_\rad}{64\pi}(1 + 6\cos^2\theta' + \cos^4\theta')$ \cite{PetersMathews63,Favata09},
+\begin{equation}\label{eq:bbh_exact}
+h_\mem^\BBH(\theta) = \frac{G E_\rad}{24 c^4 r}\,\sin^2\theta\,(17 + \cos^2\theta),\qquad
+\frac{\|\mathcal{K}\mathcal{F}_\BBH\|_{L^2(S^2)}^2}{4\pi E_\rad^2} = \frac{10801}{635040} \approx 0.0170084,
+\end{equation}
+which equals exactly $\eta_\BBH := \frac{10801}{211680} \approx 5.1025\%$ of the universal ceiling \eqref{eq:univ_ceiling} and $\frac{10801}{158760} \approx 6.8034\%$ of the zero-recoil ceiling \eqref{eq:even_ceiling}, with the $\ell=2$ harmonic carrying exactly $\frac{10800}{10801} \approx 99.9907\%$ of the $L^2(S^2)$ memory energy and $\ell=4$ carrying $\frac{1}{10801}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The kernel $(\hat{n}'\cdot\bar{\mathbf{m}}(\hat{n}))^2/(1-\hat{n}\cdot\hat{n}')$ transforms covariantly under $SO(3)$ with spin weight $-2$ in $\hat{n}$ and spin weight $0$ in $\hat{n}'$. By Schur's lemma on the irreducible representations of $SO(3)$, $\mathcal{K}$ must map the $\ell=0,1$ scalar harmonics to zero (no spin-weight $-2$ harmonics exist for $\ell<2$) and must act on each $\ell\ge 2$ multiplet as $\mathcal{K}Y_{\ell m} = \kappa_\ell\,{}_{-2}Y_{\ell m}$ for a scalar $\kappa_\ell$ independent of $m$. To evaluate $\kappa_\ell$, apply $\mathcal{K}$ to the Dirac measure $\delta_{\hat{z}} = \sum_{\ell=0}^\infty \sqrt{\frac{2\ell+1}{4\pi}}\,Y_{\ell 0}$ at the north pole $\hat{n}'=\hat{z}$. Directly from \eqref{eq:dyad_def}--\eqref{eq:christodoulou_h}, since $\hat{z}\cdot\hat{\theta} = -\sin\theta$ and $\hat{z}\cdot\hat{\phi}=0$, we obtain
+\begin{equation}\label{eq:K_delta_z}
+(\mathcal{K}\delta_{\hat{z}})(\theta) = \frac{(-\sin\theta/\sqrt{2})^2}{1-\cos\theta} = \frac{1}{2}(1+\cos\theta).
+\end{equation}
+Pairing \eqref{eq:K_delta_z} with ${}_{-2}Y_{\ell 0}$ from \eqref{eq:sY_zonal} in $L^2(S^2)$ and invoking \Cref{lem:jl4} gives
+\begin{align*}
+\kappa_\ell \sqrt{\frac{2\ell+1}{4\pi}}
+&= \bigl\langle {}_{-2}Y_{\ell 0},\,\mathcal{K}\delta_{\hat{z}}\bigr\rangle_{L^2(S^2)}
+= 2\pi\sqrt{\frac{2\ell+1}{4\pi}\frac{(\ell-2)!}{(\ell+2)!}}\int_{-1}^{1}\frac{1}{2}(1+x)(1-x^2)P_\ell''(x)\,dx \\
+&= \pi\sqrt{\frac{2\ell+1}{4\pi}}\frac{J_\ell}{\sqrt{(\ell-1)\ell(\ell+1)(\ell+2)}}
+= 4\pi\sqrt{\frac{2\ell+1}{4\pi}}\frac{1}{\sqrt{(\ell-1)\ell(\ell+1)(\ell+2)}},
+\end{align*}
+proving \eqref{eq:K_eigenvalues}. The Hilbert--Schmidt identity \eqref{eq:K_hs_norm} then follows immediately from part~(2) upon multiplying by $16\pi^2$.
+
+(2) Using the partial-fraction decomposition
+\begin{equation}\label{eq:pf_all}
+\frac{2\ell+1}{(\ell-1)\ell(\ell+1)(\ell+2)}
+= \frac{1}{2}\left[\frac{1}{(\ell-1)\ell} - \frac{1}{(\ell+1)(\ell+2)}\right],
+\end{equation}
+summing \eqref{eq:pf_all} over $\ell=2,\dots,L$ telescopes with shift $2$ to $\frac{1}{2}\bigl(\frac{1}{2}+\frac{1}{6}-\frac{1}{L(L+1)}-\frac{1}{(L+1)(L+2)}\bigr)$, establishing \eqref{eq:tel_all}. For even $\ell=2k$, further decomposing $\frac{1}{(2k-1)(2k)}=\frac{1}{2k-1}-\frac{1}{2k}$ and $\frac{1}{(2k+1)(2k+2)}=\frac{1}{2k+1}-\frac{1}{2k+2}$ yields
+\[
+\frac{4k+1}{(2k-1)(2k)(2k+1)(2k+2)}
+= \frac{1}{2}\left[\left(\frac{1}{2k-1}-\frac{1}{2k+1}\right) - \left(\frac{1}{2k}-\frac{1}{2k+2}\right)\right],
+\]
+which telescopes over $k=1,\dots,K$ to $\frac{1}{2}\bigl(1-\frac{1}{2K+1}-\frac{1}{2}+\frac{1}{2K+2}\bigr) = \frac{1}{4} - \frac{1}{2(2K+1)} + \frac{1}{2(2K+2)}$, establishing \eqref{eq:tel_even}.
+
+(3) Write the spherical harmonic coefficients of the nonnegative Borel measure $\mathcal{F}$ as \leavevmode\phantomsection\label{nt:alm}$a_{\ell m} := \int_{S^2}\overline{Y_{\ell m}(\hat{n}')}\,d\mathcal{F}(\hat{n}')$. By the addition theorem $\sum_{m=-\ell}^{\ell}|Y_{\ell m}(\hat{n}')|^2 = \frac{2\ell+1}{4\pi}$, Minkowski's integral inequality (equivalently Cauchy--Schwarz against the nonnegative measure $d\mathcal{F}$) gives
+\begin{equation}\label{eq:multipole_bound}
+\sum_{m=-\ell}^{\ell} |a_{\ell m}|^2
+= \iint_{S^2\times S^2} \frac{2\ell+1}{4\pi}\,P_\ell(\hat{n}'\cdot\hat{n}'')\,d\mathcal{F}(\hat{n}')\,d\mathcal{F}(\hat{n}'')
+\le \frac{2\ell+1}{4\pi}\,E_\rad^2,
+\end{equation}
+since $|P_\ell(\cos\gamma)|\le 1$ on $[-1,1]$ with equality for all $\ell\ge 2$ only at $\hat{n}'\cdot\hat{n}''=1$ (and for all even $\ell\ge 2$ only at $\hat{n}'\cdot\hat{n}''=\pm 1$). By Parseval's identity and \eqref{eq:K_eigenvalues},
+\begin{equation}\label{eq:parseval_K}
+\|\mathcal{K}\mathcal{F}\|_{L^2(S^2)}^2
+= \sum_{\ell=2}^\infty \kappa_\ell^2 \sum_{m=-\ell}^{\ell} |a_{\ell m}|^2
+\le 4\pi E_\rad^2 \sum_{\ell=2}^\infty \frac{2\ell+1}{(\ell-1)\ell(\ell+1)(\ell+2)}
+= \frac{4\pi}{3}\,E_\rad^2,
+\end{equation}
+yielding \eqref{eq:univ_ceiling} via $h_\mem = \frac{4G}{c^4 r}\mathcal{K}\mathcal{F}$. Equality holds in \eqref{eq:parseval_K} if and only if $P_\ell(\hat{n}'\cdot\hat{n}'')=1$ for $(\mathcal{F}\times\mathcal{F})$-almost every pair $(\hat{n}',\hat{n}'')$ and all $\ell\ge 2$, which forces $\operatorname{supp}(\mathcal{F})=\{\hat{n}_0\}$ for a single point $\hat{n}_0\in S^2$. When $\mathcal{F}$ is parity-even, $a_{\ell m}=0$ for every odd $\ell$; restricting \eqref{eq:parseval_K} to even $\ell$ and using \eqref{eq:tel_even} gives $\|\mathcal{K}\mathcal{F}\|_{L^2}^2 \le 4\pi E_\rad^2 \cdot \frac{1}{4} = \pi E_\rad^2$, establishing \eqref{eq:even_ceiling}. Equality forces $P_2(\hat{n}'\cdot\hat{n}'')=1$ on $\operatorname{supp}(\mathcal{F})\times\operatorname{supp}(\mathcal{F})$, hence $\operatorname{supp}(\mathcal{F})\subseteq\{\hat{n}_0,-\hat{n}_0\}$, and parity symmetry fixes equal weights $\frac{1}{2}E_\rad$ at $\pm\hat{n}_0$.
+
+(4) Expanding $1+6x^2+x^4 = \frac{16}{5}\bigl(P_0(x) + \frac{10}{7}P_2(x) + \frac{1}{14}P_4(x)\bigr)$ gives $\mathcal{F}_\BBH = \frac{E_\rad}{4\pi}\bigl(1 + \frac{10}{7}P_2 + \frac{1}{14}P_4\bigr)$, i.e., $a_{\ell 0} = c_\ell\sqrt{\frac{1}{4\pi(2\ell+1)}}E_\rad$ with $c_2 = 10/7$ and $c_4 = 1/14$ (using $\int_{-1}^1 P_\ell(x)^2\,dx = \frac{2}{2\ell+1}$). Applying \eqref{eq:K_eigenvalues} and \eqref{eq:sY_zonal} reproduces Favata's angular waveform \cite{Favata09}:
+\begin{align*}
+(\mathcal{K}\mathcal{F}_\BBH)(\theta)
+&= E_\rad\left[\frac{10}{7}\cdot\frac{3}{24}(1-x^2) + \frac{1}{14}\cdot\frac{15(7x^2-1)}{720}(1-x^2)\right] \\
+&= E_\rad\frac{120 + 7x^2 - 1}{672}\sin^2\theta
+= \frac{E_\rad}{96}\sin^2\theta\,(17+\cos^2\theta),
+\end{align*}
+and multiplying by $\frac{4G}{c^4 r}$ gives the first identity in \eqref{eq:bbh_exact}. The exact $L^2(S^2)$ spectral sum is therefore
+\begin{align*}
+\frac{\|\mathcal{K}\mathcal{F}_\BBH\|_{L^2(S^2)}^2}{4\pi E_\rad^2}
+&= \sum_{\ell\in\{2,4\}} \frac{c_\ell^2}{(\ell-1)\ell(\ell+1)(\ell+2)(2\ell+1)} \\
+&= \frac{(10/7)^2}{24\cdot 5} + \frac{(1/14)^2}{360\cdot 9}
+= \frac{5}{294} + \frac{1}{635040}
+= \frac{10801}{635040},
+\end{align*}
+with $\ell=2$ share $\frac{10800}{10801}$ and ratio to the universal ceiling $1/3$ equal to $\frac{3\cdot 10801}{635040} = \frac{10801}{211680}$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_christodoulou_spectral_ceilings.pdf}
+\caption{Spectral Parseval sums and sharp energy-to-memory ceilings (\Cref{thm:spectral_ceilings}). (a)~Cumulative multipole weights \eqref{eq:tel_all}--\eqref{eq:tel_even} converging monotonically to $1/3$ (all $\ell\ge 2$), $1/4$ (even $\ell$), and $1/12$ (odd $\ell$). (b)~Normalized memory norm $\|\mathcal{K}\mathcal{F}\|_{L^2}^2/(4\pi E_\rad^2)$ for collimated single and antipodal von~Mises--Fisher jets ($\kappa\in[0.3,600]$, reaching $0.3231$ and $0.2442$) overlaid with $250$ random general ($\le 0.3331$) and $250$ parity-even ($\le 0.2499$) discrete radiation measures, together with the exact ceilings $1/3$, $1/4$, and the quasi-circular BBH value $10801/635040$.}
+\label{fig:spectral_ceilings}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_bbh_angular_profile_efficiency.pdf}
+\caption{Exact angular memory waveforms and multipole energy fractions (\Cref{thm:spectral_ceilings}(3)--(4)). (a)~Dimensionless memory strain $(c^4 r/(GE_\rad))|h_\mem(\theta)|$ for a single null burst ($2(1+\cos\theta)$), antipodal zero-recoil bursts ($2$), a pure $\ell=2$ flux ($\sin^2\theta$), and a quasi-circular BBH ($\frac{1}{24}\sin^2\theta(17+\cos^2\theta)$). (b)~Fraction of total $L^2(S^2)$ memory energy in each multipole $\ell=2,\dots,10$; for a quasi-circular BBH, $\ell=2$ carries $99.991\%$ and $\ell=4$ carries $0.0093\%$.}
+\label{fig:bbh_profile}
+\end{figure}
+
+\Cref{fig:spectral_ceilings,fig:bbh_profile} illustrate \Cref{thm:spectral_ceilings}; in $65$-digit \texttt{python-flint} ARB arithmetic, \Cref{lem:jl4} holds to $1.31\times 10^{-63}$ ($\ell=2,\dots,6$), \eqref{eq:tel_all}--\eqref{eq:tel_even} at $L=400$ hold to $3.51\times 10^{-64}$, and the direct integral of \eqref{eq:bbh_exact} matches $4\pi\cdot 10801/635040$ to $8.83\times 10^{-66}$.
+
+\section{Exact Closed-Form Christodoulou Gram Kernel and Spin Memory}\label{sec:gram_spin}
+
+The bilinear inner product of two null bursts separated by angle $\gamma\in[0,\pi]$ governs constructive versus destructive multi-burst memory interference and enters both soft-graviton cross-terms and multi-jet emission. We now evaluate this Gram kernel in elementary closed form.
+
+\begin{theorem}[Closed-form Christodoulou Gram kernel and binary-entropy duality]\label{thm:gram_kernel}
+For any two unit directions $\hat{n}_1,\hat{n}_2\in S^2$ separated by angle $\gamma = \arccos(\hat{n}_1\cdot\hat{n}_2)\in[0,\pi]$ \leavevmode\phantomsection\label{nt:gamma}, set $u := \sin^2(\gamma/2) = \frac{1-\cos\gamma}{2}\in[0,1]$ \leavevmode\phantomsection\label{nt:ugram}. Then:
+\begin{enumerate}
+\item \emph{Exact closed-form Gram kernel.} The normalized $L^2(S^2)$ inner product $G(\gamma)$ \leavevmode\phantomsection\label{nt:Ggram}of two unit-energy null-burst memory patterns equals
+\begin{equation}\label{eq:gram_closed}
+G(\gamma) := \frac{1}{4\pi}\bigl\langle \mathcal{K}\delta_{\hat{n}_1},\,\mathcal{K}\delta_{\hat{n}_2}\bigr\rangle_{L^2(S^2)}
+= \sum_{\ell=2}^\infty \frac{2\ell+1}{(\ell-1)\ell(\ell+1)(\ell+2)}\,P_\ell(\cos\gamma)
+= \frac{1}{3} - \frac{1}{6}u + u\ln u,
+\end{equation}
+with $0\ln 0 := 0$. Consequently, for every finite nonnegative radiation measure $\mathcal{F}$,
+\begin{equation}\label{eq:gram_quad_form}
+\|\mathcal{K}\mathcal{F}\|_{L^2(S^2)}^2
+= 4\pi \iint_{S^2\times S^2} G\bigl(\arccos(\hat{n}'\cdot\hat{n}'')\bigr)\,d\mathcal{F}(\hat{n}')\,d\mathcal{F}(\hat{n}'').
+\end{equation}
+\item \emph{Exact binary Shannon entropy identity.} Splitting $G$ into parity-even and parity-odd components under $\hat{n}_2\mapsto -\hat{n}_2$ ($u\mapsto 1-u$) yields \leavevmode\phantomsection\label{nt:Geven}
+\begin{equation}\label{eq:gram_entropy}
+G_\even(\gamma) = \frac{1}{4} - \frac{1}{2}H_2(u),\qquad
+G_\odd(\gamma) = \frac{1}{12}(1-2u) + \frac{1}{2}\bigl(u\ln u - (1-u)\ln(1-u)\bigr),
+\end{equation}
+where $H_2(u) := -u\ln u - (1-u)\ln(1-u)$ \leavevmode\phantomsection\label{nt:H2bin}is the natural-logarithm binary Shannon entropy.
+\item \emph{Exact destructive-interference window and Lambert-$W$ roots.} As a function of $u\in[0,1]$, $G$ is strictly convex on $(0,1]$ with unique global minimum at
+\begin{equation}\label{eq:gram_min}
+u_{\min} = e^{-5/6}\;\;(\gamma_{\min} \approx 82.484^\circ),\qquad
+G_{\min} = \frac{1}{3} - e^{-5/6} \approx -0.101265.
+\end{equation}
+It is strictly negative precisely on the destructive-interference window $\gamma\in(\gamma_1,\gamma_2)$, whose endpoints are given in closed form by the two real branches $W_{-1}, W_0$ \leavevmode\phantomsection\label{nt:LambertW}of the Lambert-$W$ function:
+\begin{equation}\label{eq:lambert_roots}
+u_1 = \exp\!\left(\frac{1}{6} + W_{-1}\!\Bigl(-\frac{1}{3}e^{-1/6}\Bigr)\right),\qquad
+u_2 = \exp\!\left(\frac{1}{6} + W_{0}\!\Bigl(-\frac{1}{3}e^{-1/6}\Bigr)\right),
+\end{equation}
+corresponding to $\gamma_1 \approx 49.317^\circ$ and $\gamma_2 \approx 121.789^\circ$. Likewise, $G_\even(\gamma) < 0$ if and only if $H_2(u) > 1/2$, i.e., $\gamma\in(\gamma_\even,\pi-\gamma_\even)$ with $\gamma_\even \approx 53.089^\circ$.
+\item \emph{Sharp $L^2(S^2)$ ceiling at fixed linear-momentum recoil.} For every finite nonnegative Borel radiation measure $\mathcal{F}$ with total energy $E_\rad$ and radiated linear momentum \leavevmode\phantomsection\label{nt:Prad}$\mathbf{P}_\rad := c^{-1}\int_{S^2}\hat{n}'\,d\mathcal{F}(\hat{n}')$ satisfying dimensionless recoil fraction \leavevmode\phantomsection\label{nt:arec}$\alpha_{\mathrm{rec}} := c\|\mathbf{P}_\rad\|/E_\rad \in [0,1]$,
+\begin{equation}\label{eq:recoil_l2_bound}
+\|\mathcal{K}\mathcal{F}\|_{L^2(S^2)}^2 \le \pi E_\rad^2\left(1 + \frac{\alpha_{\mathrm{rec}}^2}{3}\right),
+\end{equation}
+with sharp equality attained by the asymmetric antipodal pair $\mathcal{F} = \frac{1+\alpha_{\mathrm{rec}}}{2}E_\rad\delta_{\hat{n}_0} + \frac{1-\alpha_{\mathrm{rec}}}{2}E_\rad\delta_{-\hat{n}_0}$. In particular, the zero-recoil ceiling $\|\mathcal{K}\mathcal{F}\|_{L^2(S^2)}^2 \le \pi E_\rad^2$ of \eqref{eq:even_ceiling} holds for every zero-recoil measure ($\mathbf{P}_\rad = 0$) even without parity symmetry.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By rotational invariance, take $\hat{n}_1 = \hat{z}$ and $\hat{n}_2$ at polar angle $\gamma$. By \Cref{thm:spectral_ceilings}(1) and the spherical harmonic addition theorem, the spectral series in \eqref{eq:gram_closed} equals $\frac{1}{4\pi}\langle\mathcal{K}\delta_{\hat{n}_1},\mathcal{K}\delta_{\hat{n}_2}\rangle_{L^2(S^2)}$. To sum it in closed form, note that on zonal functions $f(u)$ of $u = \frac{1-\cos\gamma}{2}\in(0,1)$, the round-sphere Laplacian takes the form $\Delta_{S^2} f = \frac{d}{du}\bigl(u(1-u)f'(u)\bigr)$ with eigenvalue $-\ell(\ell+1)$ on $P_\ell(1-2u)$, whence the fourth-order elliptic operator $\mathcal{P}_4 := \Delta_{S^2}(\Delta_{S^2}+2)$ \leavevmode\phantomsection\label{nt:P4op}acts on $P_\ell$ with positive eigenvalue
+\[
+\mathcal{P}_4 P_\ell = (-\ell(\ell+1))(-\ell(\ell+1)+2)P_\ell = (\ell-1)\ell(\ell+1)(\ell+2)\,P_\ell.
+\]
+On $(0,1)$, writing $f(u) = u\ln u$ gives $u(1-u)f'(u) = (u-u^2)(\ln u + 1)$, which vanishes at both endpoints $u=0,1$, so in $\mathcal{D}'(S^2)$,
+\[
+g(u) = \Delta_{S^2}(u\ln u) = (1-2u)\ln u + 2 - 3u.
+\]
+Differentiating once more yields $u(1-u)g'(u) = -2(u-u^2)\ln u + 1 - 6u + 5u^2$, which vanishes at $u=1$ but satisfies $\lim_{u\to 0^+} u(1-u)g'(u) = 1$, while on $(0,1)$,
+\[
+\frac{d}{du}\bigl(u(1-u)g'(u)\bigr) + 2g(u) = \bigl(-2(1-2u)\ln u - 8 + 12u\bigr) + \bigl(2(1-2u)\ln u + 4 - 6u\bigr) = -4 + 6u.
+\]
+For any smooth test function $\phi\in C^\infty(S^2)$ with zonal average $\bar{\phi}(u) = \frac{1}{2\pi}\int_0^{2\pi}\phi\,d\varphi$, integrating by parts on $[\varepsilon,1]$ and letting $\varepsilon\to 0^+$ yields
+\begin{align*}
+\int_{S^2} (u\ln u)\,\mathcal{P}_4\phi\,d\Omega
+&= 4\pi\lim_{\varepsilon\to 0^+}\left[\bigl(g u(1-u)\bar{\phi}' - u(1-u)g'\bar{\phi}\bigr)\Big|_\varepsilon^1 + \int_\varepsilon^1 (-4+6u)\bar{\phi}(u)\,du\right] \\
+&= 4\pi\,\phi(\hat{z}) + \int_{S^2} (-1 - 3\cos\gamma)\,\phi\,d\Omega.
+\end{align*}
+Hence $\mathcal{P}_4(u\ln u) = 4\pi\delta_{\hat{z}} - 1 - 3\cos\gamma = \sum_{\ell=2}^\infty (2\ell+1)P_\ell(\cos\gamma)$ in $\mathcal{D}'(S^2)$. Taking the $L^2(S^2)$ pairing with $P_\ell$ for each $\ell\ge 2$ shows that $u\ln u$ has the exact same $\ell\ge 2$ Legendre expansion as $G(\gamma)$. Subtracting its $\ell=0$ and $\ell=1$ projections,
+\[
+c_0 = \int_0^1 u\ln u\,du = -\frac{1}{4},\qquad
+c_1 = 3\int_0^1 (1-2u)u\ln u\,du = 3\left(-\frac{1}{4} + \frac{2}{9}\right) = -\frac{1}{12},
+\]
+leaves $G(\gamma) = u\ln u - \bigl(-\frac{1}{4}-\frac{1}{12}(1-2u)\bigr) = \frac{1}{3} - \frac{1}{6}u + u\ln u$, proving \eqref{eq:gram_closed}. Identity \eqref{eq:gram_quad_form} follows by bilinearity of $\mathcal{K}$ and Fubini's theorem.
+
+(2) Since $P_\ell(-\cos\gamma)=(-1)^\ell P_\ell(\cos\gamma)$ and $\sin^2((\pi-\gamma)/2)=1-u$, averaging and differencing $G(u)$ and $G(1-u)$ give $G_\even(\gamma) = \frac{1}{2}\bigl(\frac{2}{3}-\frac{1}{6}+u\ln u+(1-u)\ln(1-u)\bigr) = \frac{1}{4}-\frac{1}{2}H_2(u)$ and $G_\odd(\gamma) = \frac{1}{2}(G(u)-G(1-u))$, proving \eqref{eq:gram_entropy}.
+
+(3) On $(0,1]$, $G'(u) = \ln u + \frac{5}{6}$ and $G''(u) = \frac{1}{u} > 0$, so $G$ is strictly convex with unique minimum at $u_{\min}=e^{-5/6}$, where $G(u_{\min}) = \frac{1}{3} - e^{-5/6} < 0$. Since $G(0)=\frac{1}{3}>0$ and $G(1)=\frac{1}{6}>0$, the equation $G(u)=0$, rewritten as $(\ln u - \frac{1}{6})\,e^{\ln u - 1/6} = -\frac{1}{3}e^{-1/6}\in(-e^{-1},0)$, has exactly two solutions in $(0,1)$, given by \eqref{eq:lambert_roots}. Finally, $G_\even(\gamma)<0 \iff H_2(u)>1/2$, which holds symmetrically on an interval centered at $u=1/2$ ($\gamma=90^\circ$).
+
+(4) Since $u\in[0,1]$ implies $u\ln u \le 0$ with equality iff $u\in\{0,1\}$, \eqref{eq:gram_closed} gives the pointwise bound $G(\gamma) \le \frac{1}{3} - \frac{1}{6}u = \frac{1}{4} + \frac{1}{12}(1-2u) = \frac{1}{4} + \frac{1}{12}\hat{n}'\cdot\hat{n}''$. Integrating both sides against $4\pi\,d\mathcal{F}(\hat{n}')\,d\mathcal{F}(\hat{n}'')$ via \eqref{eq:gram_quad_form} yields
+\begin{align*}
+\|\mathcal{K}\mathcal{F}\|_{L^2(S^2)}^2 &\le 4\pi\iint_{S^2\times S^2}\left(\frac{1}{4} + \frac{1}{12}\hat{n}'\cdot\hat{n}''\right)d\mathcal{F}(\hat{n}')\,d\mathcal{F}(\hat{n}'') \\
+&= \pi E_\rad^2 + \frac{\pi}{3}\|c\mathbf{P}_\rad\|^2 = \pi E_\rad^2\left(1 + \frac{\alpha_{\mathrm{rec}}^2}{3}\right),
+\end{align*}
+proving \eqref{eq:recoil_l2_bound}, with equality iff $\hat{n}'\cdot\hat{n}''\in\{-1,1\}$ on $\operatorname{supp}(\mathcal{F})\times\operatorname{supp}(\mathcal{F})$.
+\end{proof}
+
+We now determine the sharp spectral norm of the magnetic-parity (spin) memory operator \cite{PasterskiStromingerZhiboedov16,FlanaganNichols17,Nichols17} and verify its exact $L^2$ orthogonality to electric-parity displacement memory. Let $L^2_{\STF}(S^2)$ \leavevmode\phantomsection\label{nt:L2STF}be the space of real symmetric trace-free 2-tensors on $S^2$ with inner product $\langle S,T\rangle_{L^2_{\STF}} = \int_{S^2} S_{AB} T^{AB}\,d\Omega$, and let \leavevmode\phantomsection\label{nt:DAB}$\mathcal{D}_{AB} := D_A D_B - \frac{1}{2}q_{AB}\Delta_{S^2}$. For every $\ell\ge 2$ and $|m|\le\ell$, the orthonormal magnetic-parity divergence-free vector harmonics and magnetic-parity STF tensor harmonics are \leavevmode\phantomsection\label{nt:XlmTB}
+\begin{equation}\label{eq:spin_harmonics}
+X_{\ell m}^A := \frac{1}{\sqrt{\ell(\ell+1)}}\,\epsilon^{AB} D_B Y_{\ell m},\qquad
+T_{\ell m,AB}^{B} := \sqrt{\frac{2}{(\ell-1)\ell(\ell+1)(\ell+2)}}\,\epsilon_{(A}{}^{C}\mathcal{D}_{B)C} Y_{\ell m},
+\end{equation}
+while the electric-parity STF tensor harmonics are $T_{\ell m,AB}^{E} := \sqrt{\frac{2}{(\ell-1)\ell(\ell+1)(\ell+2)}}\,\mathcal{D}_{AB} Y_{\ell m}$. In the magnetic-parity BMS angular-momentum flux-balance law \cite{PasterskiStromingerZhiboedov16,Nichols17,CompereOliveriSeraj18}, the integrated magnetic-parity shear $\mathcal{S}_{AB} := \int_\R C^B_{AB}(u)\,du$ \leavevmode\phantomsection\label{nt:SAB}is determined by the divergence-free angular-momentum flux density $\mathcal{J}^\perp_A \in L^2_{\mathrm{div}=0,\ell\ge 2}(TS^2)$ \leavevmode\phantomsection\label{nt:Jperp}(orthogonal to the $\ell=1$ Lorentz rotation kernel) through the elliptic divergence equation $-D^B \mathcal{S}_{AB} = \mathcal{J}^\perp_A$, with complex spin-weight $-2$ strain projection \leavevmode\phantomsection\label{nt:Smem}$\mathcal{S}_\mem := \bar{m}^A\bar{m}^B\mathcal{S}_{AB} =: \mathcal{K}_B \mathcal{J}^\perp$ \leavevmode\phantomsection\label{nt:KBop}.
+
+\begin{theorem}[Sharp spin-memory operator norm and electric--magnetic orthogonality]\label{thm:spin_memory}
+The magnetic-parity spin-memory operator $\mathcal{K}_B: L^2_{\mathrm{div}=0,\ell\ge 2}(TS^2) \to L^2_{\spin=-2}(S^2)$ satisfies:
+\begin{enumerate}
+\item \emph{Exact singular values and sharp operator norm.} On each orthonormal magnetic-parity vector harmonic $X_{\ell m}$ ($\ell\ge 2$), $\mathcal{K}_B$ acts with singular value \leavevmode\phantomsection\label{nt:lamEB}
+\begin{equation}\label{eq:spin_sv}
+\lambda_\ell^B := \frac{1}{\sqrt{(\ell-1)(\ell+2)}},\qquad
+\|\mathcal{S}_\mem\|_{L^2(S^2)}^2 = \sum_{\ell=2}^\infty \sum_{m=-\ell}^{\ell} \frac{|j_{\ell m}|^2}{(\ell-1)(\ell+2)},
+\end{equation}
+where \leavevmode\phantomsection\label{nt:jlm}$j_{\ell m} := \langle X_{\ell m}, \mathcal{J}^\perp\rangle_{L^2(TS^2)}$. Consequently,
+\begin{equation}\label{eq:spin_norm}
+\|\mathcal{S}_\mem\|_{L^2(S^2)} \le \frac{1}{2}\,\|\mathcal{J}^\perp\|_{L^2(TS^2)},
+\end{equation}
+with sharp equality if and only if $\mathcal{J}^\perp$ is purely quadrupolar ($\ell=2$). By contrast, the electric-parity displacement operator $D^A D^B C^E_{AB} = \mathcal{F}_{\ell\ge 2}$ has singular values $\lambda_\ell^E := [(\ell-1)\ell(\ell+1)(\ell+2)]^{-1/2}$ decaying as $O(\ell^{-2})$ versus $O(\ell^{-1})$ for $\lambda_\ell^B$.
+\item \emph{Exact $L^2$ electric--magnetic orthogonality.} For every real electric-parity displacement memory $h^E_{AB}$ and real magnetic-parity spin memory $h^B_{AB}$ on $S^2$ with complex spin-weight $-2$ projections $h_E, h_B$,
+\begin{equation}\label{eq:eb_orthog}
+\operatorname{Re}\bigl\langle h_E, h_B\bigr\rangle_{L^2(S^2)}
+= \frac{1}{2}\int_{S^2} h^E_{AB}\,h^{B,AB}\,d\Omega = 0,
+\end{equation}
+so the total $L^2(S^2)$ squared memory norm decomposes additively as $\|h_E + h_B\|_{L^2(S^2)}^2 = \|h_E\|_{L^2(S^2)}^2 + \|h_B\|_{L^2(S^2)}^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let \leavevmode\phantomsection\label{nt:Dsym}$\mathcal{D}^{\mathrm{sym}}: TS^2 \to L^2_{\STF}(S^2)$ be the conformal Killing operator $(\mathcal{D}^{\mathrm{sym}} V)_{AB} := D_{(A} V_{B)} - \frac{1}{2}q_{AB} D_C V^C$, whose formal adjoint is $((\mathcal{D}^{\mathrm{sym}})^* T)_A = -D^B T_{AB}$. Since $X_{\ell m}$ is divergence-free ($D_A X_{\ell m}^A = 0$) and $\epsilon_{AB}$ is covariantly constant ($D_C\epsilon_{AB}=0$), we have
+\[
+(\mathcal{D}^{\mathrm{sym}} X_{\ell m})_{AB}
+= \frac{1}{\sqrt{\ell(\ell+1)}}\,\epsilon_{(A}{}^{C} D_{B)} D_C Y_{\ell m}
+= \frac{1}{\sqrt{\ell(\ell+1)}}\,\epsilon_{(A}{}^{C}\mathcal{D}_{B)C} Y_{\ell m}
+= \sqrt{\frac{(\ell-1)(\ell+2)}{2}}\,T_{\ell m,AB}^B,
+\]
+where the trace term $\frac{1}{2}q_{C(B}\epsilon_{A)}{}^C \Delta_{S^2} Y_{\ell m}$ vanishes by antisymmetry of $\epsilon_{AB}$. Taking the adjoint shows $-D^B T_{\ell m,AB}^B = \sqrt{\frac{(\ell-1)(\ell+2)}{2}}\,X_{\ell m,A}$. Hence the unique solution of $-D^B \mathcal{S}_{AB} = \sum_{\ell\ge 2,m} j_{\ell m} X_{\ell m,A}$ orthogonal to the $\ell=1$ kernel is $\mathcal{S}_{AB} = \sum_{\ell\ge 2,m} \sqrt{\frac{2}{(\ell-1)(\ell+2)}}\,j_{\ell m} T_{\ell m,AB}^B$. Applying \eqref{eq:h_complex_def} ($\|\mathcal{S}_\mem\|_{L^2(S^2)}^2 = \frac{1}{2}\|\mathcal{S}_{AB}\|_{L^2_{\STF}(S^2)}^2$) yields \eqref{eq:spin_sv}. Since $(\ell-1)(\ell+2)$ is strictly increasing for $\ell\ge 2$ with minimum $4$ at $\ell=2$, \eqref{eq:spin_norm} follows with equality iff $j_{\ell m}=0$ for all $\ell\ge 3$.
+
+(2) Writing $h^E_{AB} = \mathcal{D}_{AB}\Phi_E$ and $h^B_{AB} = \epsilon_{(A}{}^C \mathcal{D}_{B)C}\Phi_B$ with real scalar potentials $\Phi_E,\Phi_B\in H^2_{\ell\ge 2}(S^2;\R)$, integration by parts on the closed manifold $S^2$ uses $D^A\mathcal{D}_{AB}\Phi_E = \frac{1}{2}(\Delta_{S^2}+2)D_B\Phi_E$ (from the Ricci identity $[D_A,D_B]V^A = R_{BC}V^C = q_{BC}V^C$ on the unit sphere) to give
+\[
+\int_{S^2} (\mathcal{D}^{AB}\Phi_E)\,\epsilon_{A}{}^{C}\mathcal{D}_{BC}\Phi_B\,d\Omega
+= -\frac{1}{2}\int_{S^2} \bigl((\Delta_{S^2}+2)D^B\Phi_E\bigr)\,\epsilon_{B}{}^{C} D_C\Phi_B\,d\Omega = 0,
+\]
+because the vector field $\epsilon_B{}^C D_C\Phi_B$ is divergence-free and $\Delta_{S^2}$ preserves gradients. By \eqref{eq:h_complex_def}, $\operatorname{Re}\langle h_E, h_B\rangle_{L^2(S^2)} = \frac{1}{2}\int_{S^2} h^E_{AB} h^{B,AB}\,d\Omega = 0$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_gram_kernel_binary_entropy.pdf}
+\caption{Exact Christodoulou Gram kernel and two-burst interference (\Cref{thm:gram_kernel}). (a)~Closed-form kernel $G(\gamma)=\frac{1}{3}-\frac{1}{6}u+u\ln u$, parity-even binary-entropy part $G_\even=\frac{1}{4}-\frac{1}{2}H_2(u)$, parity-odd part $G_\odd$, direct 2D $S^2$ quadrature checks (max error $1.17\times 10^{-4}$), and Lambert-$W$ roots $\gamma_1=49.3^\circ$, $\gamma_2=121.8^\circ$. (b)~Two-burst efficiency $((p^2+(1-p)^2)/3 + 2p(1-p)G(\gamma))/(1/3)$ across burst angle $\gamma$ and energy split $p$, showing maximal destructive cancellation at $\gamma_{\min}=82.5^\circ$, $p=1/2$.}
+\label{fig:gram_kernel}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_spin_memory_spectral_orthogonality.pdf}
+\caption{Magnetic-parity spin memory versus electric-parity displacement memory (\Cref{thm:spin_memory}). (a)~Exact singular values $\lambda_\ell^B=[(\ell-1)(\ell+2)]^{-1/2}$ (slow $O(\ell^{-1})$ decay, ceiling $1/2$) versus $\lambda_\ell^E=[(\ell-1)\ell(\ell+1)(\ell+2)]^{-1/2}$ ($O(\ell^{-2})$ decay). (b)~Distribution of $\|\mathcal{S}_\mem\|_{L^2}/\|\mathcal{J}^\perp\|_{L^2}$ over $300$ random divergence-free flux fields ($\ell\in[2,10]$, including quadrupole-enriched draws), saturating the sharp operator ceiling $0.5$ ($\max=0.49983$) with $E$--$B$ orthogonality residual $\le 3.45\times 10^{-17}$.}
+\label{fig:spin_memory}
+\end{figure}
+
+\Cref{fig:gram_kernel,fig:spin_memory} verify \Cref{thm:gram_kernel,thm:spin_memory}. In $65$-digit ARB arithmetic, the $\ell=0$ and $\ell=1$ orthogonality integrals of $G(u)$ vanish to $1.66\times 10^{-65}$ and $1.14\times 10^{-65}$, and the Lambert-$W$ roots \eqref{eq:lambert_roots} satisfy $G(u_{1,2})=0$ to $8.42\times 10^{-66}$.
+
+\section{BMS Soft-Graviton Decoherence Bounds and Relativistic Linear Memory}\label{sec:decoherence}
+
+In radiative quantum gravity at $\scri$ \cite{AshtekarStreubel81,Carney17,DanielsonSatishchandranWald22,KudlerFlamSatishchandranWald24}, two branches of a quantum superposition emitting classical Bondi news tensors $N_{AB}^{(1)}(u,\hat{n})$ and $N_{AB}^{(2)}(u,\hat{n})$ generate coherent soft-graviton states $|\Psi_1\rangle, |\Psi_2\rangle$ whose overlap obeys
+\begin{equation}\label{eq:dsw_visibility}
+\bigl|\langle \Psi_1 | \Psi_2 \rangle\bigr| = \exp\!\left(-\frac{1}{2}\|N_\Delta\|_\AS^2\right),\qquad
+N_{\Delta,AB} := N_{AB}^{(1)} - N_{AB}^{(2)},
+\end{equation}
+\leavevmode\phantomsection\label{nt:NDab}where the Ashtekar--Streubel one-graviton squared norm with infrared frequency cutoff $\omega_\IR > 0$ \leavevmode\phantomsection\label{nt:omegaIR}(corresponding to an observation window $T_{\mathrm{obs}}\sim\omega_\IR^{-1}$ and Fourier transform $\tilde{N}(\omega) = \int_\R e^{i\omega u} N(u)\,du$) is \leavevmode\phantomsection\label{nt:ASnorm}
+\begin{equation}\label{eq:as_norm_def}
+\|N_\Delta\|_{\AS,\omega_\IR}^2
+:= \frac{c^3}{32\pi^2\hbar G}\int_{\omega_\IR}^\infty \frac{d\omega}{\omega}\int_{S^2} d\Omega\,\tilde{N}_{\Delta,AB}(\omega,\hat{n})\,\overline{\tilde{N}_\Delta^{AB}(\omega,\hat{n})}.
+\end{equation}
+For a factorized difference news $N_{\Delta,AB}(u,\hat{n}) = \Delta C_{AB}(\hat{n})\,w(u)$ with real integrable pulse $w\in L^1(\R)$ \leavevmode\phantomsection\label{nt:wpulse}normalized by $\int_\R w(u)\,du = 1$ ($\tilde{w}(0)=1$), \eqref{eq:h_complex_def} gives $\tilde{N}_{\Delta,AB}\overline{\tilde{N}_\Delta^{AB}} = 2|\Delta C(\hat{n})|^2|\tilde{w}(\omega)|^2$ and hence
+\begin{equation}\label{eq:as_factorized}
+\|N_\Delta\|_{\AS,\omega_\IR}^2
+= \frac{c^3}{16\pi^2\hbar G}\,\|\Delta C\|_{L^2(S^2)}^2 \int_{\omega_\IR}^\infty \frac{|\tilde{w}(\omega)|^2}{\omega}\,d\omega.
+\end{equation}
+
+\begin{theorem}[Exact Frullani IR separation, Planck-scale memory decoherence bounds, and all-velocity linear memory]\label{thm:decoherence}
+Let $w\in L^1(\R)$ be a real pulse with $\int_\R w(u)\,du = 1$ such that $\tilde{w}\in C^1([0,\infty))$, $|\tilde{w}(\omega)| = O(\omega^{-\delta})$ as $\omega\to\infty$ for some $\delta>0$, and $\int_0^1 \omega^{-1}|1-|\tilde{w}(\omega)|^2|\,d\omega < \infty$. Then:
+\begin{enumerate}
+\item \emph{Exact Frullani IR--UV separation.} For every $\omega_\IR > 0$,
+\begin{equation}\label{eq:frullani_exact}
+\int_{\omega_\IR}^\infty \frac{|\tilde{w}(\omega)|^2}{\omega}\,d\omega
+= \ln\!\left(\frac{1}{\omega_\IR\tau_\eff}\right) + R_w(\omega_\IR),
+\end{equation}
+with pulse-dependent effective ultraviolet timescale $\tau_\eff > 0$ \leavevmode\phantomsection\label{nt:taueff}and remainder $R_w(\omega_\IR)$ \leavevmode\phantomsection\label{nt:Rw}given explicitly by
+\begin{equation}\label{eq:taueff_def}
+\ln\tau_\eff := \int_0^1 \frac{1-|\tilde{w}(\omega)|^2}{\omega}\,d\omega - \int_1^\infty \frac{|\tilde{w}(\omega)|^2}{\omega}\,d\omega,\qquad
+R_w(\omega_\IR) := \int_0^{\omega_\IR} \frac{1-|\tilde{w}(\omega)|^2}{\omega}\,d\omega.
+\end{equation}
+Under rescaling $w_\tau(u) = \tau^{-1}w_1(u/\tau)$ ($\tau>0$), $\tau_\eff(w_\tau) = \tau\,\tau_\eff(w_1)$. In particular, for the three canonical normalized news profiles (with Euler--Mascheroni constant $\gamma_E$ \leavevmode\phantomsection\label{nt:gammaE}):
+\begin{equation}\label{eq:three_taueff}
+\frac{\tau_\eff}{\tau} =
+\begin{cases}
+e^{\gamma_E/2} \approx 1.33457, & w(u) = (2\pi\tau^2)^{-1/2} e^{-u^2/(2\tau^2)}\;\;(\text{Gaussian},\; R_w = O(\omega_\IR^2\tau^2)),\\[4pt]
+\pi/e \approx 1.15573, & w(u) = \frac{1}{2\tau}\sech^2(u/\tau)\;\;(\text{hyperbolic},\; R_w = O(\omega_\IR^2\tau^2)),\\[4pt]
+2e^{\gamma_E} \approx 3.56214, & w(u) = \frac{\tau}{\pi(u^2+\tau^2)}\;\;(\text{Lorentzian},\; R_w = O(\omega_\IR\tau)).
+\end{cases}
+\end{equation}
+\item \emph{Sharp Planck-scale nonlinear-memory decoherence ceilings.} For a superposition of a radiating branch with nonnegative flux $\mathcal{F}$ of total energy $E_\rad$ and a non-radiating branch (factorized pulse $w$),
+\begin{equation}\label{eq:planck_ceilings}
+\|N_\Delta\|_{\AS,\omega_\IR}^2
+\le C_{\mathrm{dec}}\left(\frac{E_\rad}{E_\Pl}\right)^2\left[\ln\!\left(\frac{1}{\omega_\IR\tau_\eff}\right) + R_w(\omega_\IR)\right],
+\end{equation}
+with sharp dimensionless constants
+\begin{equation}\label{eq:Cdec_constants}
+C_{\mathrm{dec}} =
+\begin{cases}
+\dfrac{4}{3\pi} \approx 0.42441, & \text{all nonnegative }\mathcal{F}\text{ (attained by a single null burst)},\\[8pt]
+\dfrac{1}{\pi} \approx 0.31831, & \text{zero-recoil parity-even }\mathcal{F}\text{ (attained by antipodal bursts)},\\[8pt]
+\dfrac{10801}{158760\pi} \approx 0.021656, & \text{exact value for quasi-circular }(2,\pm 2)\text{ BBH}.
+\end{cases}
+\end{equation}
+For two radiating branches with energies $E_1,E_2$ and angular flux measures $\mathcal{F}_1,\mathcal{F}_2$ sharing pulse $w$, $\|\Delta C\|_{L^2}^2$ is given exactly by $64\pi(G/c^4)^2\iint G(\gamma)\,d(\mathcal{F}_1-\mathcal{F}_2)\,d(\mathcal{F}_1-\mathcal{F}_2)$ via \eqref{eq:gram_quad_form}, bounded above by $\frac{64\pi}{3}(G/c^4)^2(E_1+E_2)^2$.
+\item \emph{Exact all-velocity relativistic linear-memory decoherence.} For a superposition between a rest state and a body of rest mass $M$ \leavevmode\phantomsection\label{nt:Mmass}accelerated to velocity $v = \beta c$ \leavevmode\phantomsection\label{nt:vbeta}($0 < \beta < 1$, Lorentz factor $\gamma_L := (1-\beta^2)^{-1/2}$ \leavevmode\phantomsection\label{nt:gammaL}, total energy $E = \gamma_L M c^2$) with pulse $w$, the linear-memory shear $\Delta C_\lin(\theta) = \frac{2G\gamma_L M v^2}{c^4}\frac{\sin^2\theta}{1-\beta\cos\theta}$ has exact $L^2(S^2)$ norm $\|\Delta C_\lin\|_{L^2(S^2)}^2 = 4(GE/c^4)^2 I_\vel(\beta)$, where \leavevmode\phantomsection\label{nt:Ivel}
+\begin{equation}\label{eq:Ivel_exact}
+I_\vel(\beta) := 2\pi\beta^4\int_{-1}^{1}\frac{(1-x^2)^2}{(1-\beta x)^2}\,dx
+= 2\pi\left[8 - \frac{16}{3}\beta^2 - \frac{8(1-\beta^2)}{\beta}\artanh\beta\right].
+\end{equation}
+Consequently, the exact linear-memory decoherence coefficient is
+\begin{equation}\label{eq:lin_dec_exact}
+\|N_{\Delta,\lin}\|_{\AS,\omega_\IR}^2
+= \frac{\gamma_L^2}{4\pi^2}\left(\frac{M}{M_\Pl}\right)^2 I_\vel(\beta)\left[\ln\!\left(\frac{1}{\omega_\IR\tau_\eff}\right) + R_w(\omega_\IR)\right],
+\end{equation}
+where $M_\Pl := E_\Pl/c^2$ \leavevmode\phantomsection\label{nt:MPl}. Moreover, $I_\vel(\beta)$ increases strictly on $(0,1)$ from the non-relativistic quadrupole law $I_\vel(\beta) = \frac{32\pi}{15}\beta^4 + \frac{32\pi}{35}\beta^6 + O(\beta^8)$ to the Christodoulou null ceiling $\lim_{\beta\to 1^-} I_\vel(\beta) = \frac{16\pi}{3}$ (matching $\frac{4}{3\pi}(E/E_\Pl)^2$ in \eqref{eq:Cdec_constants}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For any $\omega_\IR>0$, splitting at $\omega=1$ gives the exact algebraic identity
+\begin{align*}
+\int_{\omega_\IR}^\infty \frac{|\tilde{w}(\omega)|^2}{\omega}\,d\omega
+&= \int_{\omega_\IR}^{1}\frac{d\omega}{\omega} - \int_{\omega_\IR}^{1}\frac{1-|\tilde{w}(\omega)|^2}{\omega}\,d\omega + \int_1^\infty\frac{|\tilde{w}(\omega)|^2}{\omega}\,d\omega \\
+&= \ln\frac{1}{\omega_\IR} - \left[\int_0^1\frac{1-|\tilde{w}(\omega)|^2}{\omega}\,d\omega - \int_1^\infty\frac{|\tilde{w}(\omega)|^2}{\omega}\,d\omega\right] + \int_0^{\omega_\IR}\frac{1-|\tilde{w}(\omega)|^2}{\omega}\,d\omega,
+\end{align*}
+proving \eqref{eq:frullani_exact}--\eqref{eq:taueff_def}. Under $w_\tau(u)=\tau^{-1}w_1(u/\tau)$, $\tilde{w}_\tau(\omega)=\tilde{w}_1(\omega\tau)$, so substituting $s=\omega\tau$ shifts $\ln\tau_\eff$ by $\ln\tau$. For the Gaussian pulse ($|\tilde{w}(\omega)|^2=e^{-\omega^2\tau^2}$), setting $s=\omega^2\tau^2$ gives $\frac{1}{2}E_1(\omega_\IR^2\tau^2) = -\frac{1}{2}\gamma_E - \ln(\omega_\IR\tau) + \frac{1}{2}(\omega_\IR\tau)^2 + O((\omega_\IR\tau)^4)$, yielding $\tau_\eff/\tau = e^{\gamma_E/2}$. For the hyperbolic pulse $w(u)=\frac{1}{2\tau}\sech^2(u/\tau)$, the standard residue integral gives $\tilde{w}(\omega) = \frac{\pi\omega\tau/2}{\sinh(\pi\omega\tau/2)}$. Substituting $t = \frac{\pi}{2}\omega\tau$ with lower limit $t_0 = \frac{\pi}{2}\omega_\IR\tau$ yields the elementary antiderivative
+\begin{align*}
+\int_{\omega_\IR}^\infty \frac{|\tilde{w}(\omega)|^2}{\omega}\,d\omega
+&= \int_{t_0}^\infty \frac{t}{\sinh^2 t}\,dt
+= \bigl[-t\coth t + \ln\sinh t\bigr]_{t_0}^\infty \\
+&= -\ln 2 - \Bigl(-1 - \frac{t_0^2}{3} + \ln t_0 + \frac{t_0^2}{6} + O(t_0^4)\Bigr) \\
+&= \ln\!\left(\frac{1}{\omega_\IR\tau(\pi/e)}\right) + \frac{\pi^2}{24}(\omega_\IR\tau)^2 + O((\omega_\IR\tau)^4),
+\end{align*}
+proving $\tau_\eff/\tau = \pi/e$. For the Lorentzian pulse ($|\tilde{w}(\omega)|^2=e^{-2\omega\tau}$), $\int_{\omega_\IR}^\infty e^{-2\omega\tau}\omega^{-1}\,d\omega = E_1(2\omega_\IR\tau) = -\gamma_E - \ln(2\omega_\IR\tau) + 2\omega_\IR\tau + O((\omega_\IR\tau)^2)$, giving $\tau_\eff/\tau = 2e^{\gamma_E}$.
+
+(2) Substituting the sharp $L^2(S^2)$ bounds $\|\Delta C\|_{L^2}^2 = (4G/c^4)^2\|\mathcal{K}\mathcal{F}\|_{L^2}^2$ from \Cref{thm:spectral_ceilings}(3)--(4) into \eqref{eq:as_factorized} and using $E_\Pl^2 = \hbar c^5/G$ gives $\frac{c^3}{16\pi^2\hbar G}\cdot\frac{64\pi}{3}\frac{G^2 E_\rad^2}{c^8} = \frac{4}{3\pi}(E_\rad/E_\Pl)^2$ (universal), $\frac{c^3}{16\pi^2\hbar G}\cdot 16\pi\frac{G^2 E_\rad^2}{c^8} = \frac{1}{\pi}(E_\rad/E_\Pl)^2$ (zero-recoil), and $\frac{4}{\pi}\cdot\frac{10801}{635040}(E_\rad/E_\Pl)^2 = \frac{10801}{158760\pi}(E_\rad/E_\Pl)^2$ (quasi-circular BBH).
+
+(3) Perform polynomial division of $\beta^4(1-s^2)^2$ by $(1-\beta s)^2$: substituting $y = 1-\beta s\in[1-\beta,1+\beta]$ gives $\beta^2(1-s^2) = (\beta^2-1) + 2y - y^2$, so
+\[
+\frac{\beta^4(1-s^2)^2}{(1-\beta s)^2}
+= \frac{(\beta^2-1)^2}{y^2} + \frac{4(\beta^2-1)}{y} + (2\beta^2+2) - 4y + y^2.
+\]
+Integrating $y$ over $[1-\beta,1+\beta]$ with $ds = -\beta^{-1}dy$ yields
+\begin{align*}
+\beta^4\int_{-1}^{1}\frac{(1-s^2)^2}{(1-\beta s)^2}\,ds
+&= \frac{1}{\beta}\left[2\beta(1-\beta^2) - 4(1-\beta^2)\ln\frac{1+\beta}{1-\beta} + 2\beta(2\beta^2+2) - 6\beta + \frac{2}{3}\beta^3\right] \\
+&= 8 - \frac{16}{3}\beta^2 - \frac{8(1-\beta^2)}{\beta}\artanh\beta,
+\end{align*}
+which multiplied by $2\pi$ proves \eqref{eq:Ivel_exact}. Expanding $\frac{\artanh\beta}{\beta} = \sum_{n=0}^\infty \frac{\beta^{2n}}{2n+1}$ gives the nonnegative power series
+\[
+I_\vel(\beta) = 32\pi \sum_{n=2}^\infty \frac{\beta^{2n}}{(2n-1)(2n+1)} = \frac{32\pi}{15}\beta^4 + \frac{32\pi}{35}\beta^6 + \cdots,
+\]
+showing simultaneously that $I_\vel$ is strictly increasing on $(0,1)$ and that $\lim_{\beta\to 1^-} I_\vel(\beta) = 32\pi\sum_{n=2}^\infty \frac{1}{2}\bigl(\frac{1}{2n-1}-\frac{1}{2n+1}\bigr) = \frac{16\pi}{3}$. Substituting $\|\Delta C_\lin\|_{L^2}^2 = 4(GE/c^4)^2 I_\vel(\beta)$ into \eqref{eq:as_factorized} proves \eqref{eq:lin_dec_exact}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig05_soft_graviton_frullani_ir.pdf}
+\caption{Exact Frullani infrared separation and nonlinear-memory decoherence bounds (\Cref{thm:decoherence}(1)--(2)). (a)~Soft-graviton spectral integral $\int_{\omega_\IR}^\infty |\tilde{w}(\omega)|^2\omega^{-1}\,d\omega$ across $\omega_\IR\tau\in[10^{-4},0.5]$ for Gaussian ($\tau_\eff/\tau=e^{\gamma_E/2}$), $\sech^2$ ($\tau_\eff/\tau=\pi/e$), and Lorentzian ($\tau_\eff/\tau=2e^{\gamma_E}$) pulses matching the exact Frullani law. (b)~Superposition visibility $|\langle\Psi_1|\Psi_2\rangle|$ versus $E_\rad/E_\Pl$ at $\ln(\omega_\IR\tau_\eff)^{-1}=20$ under the universal, zero-recoil, and quasi-circular BBH ceilings.}
+\label{fig:frullani_ir}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig06_relativistic_linear_decoherence.pdf}
+\caption{Exact all-velocity linear-memory decoherence (\Cref{thm:decoherence}(3)). (a)~Exact relativistic norm $I_\vel(\beta)$ from \eqref{eq:Ivel_exact} interpolating monotonically between the non-relativistic quadrupole law $\frac{32\pi}{15}\beta^4$ and the Christodoulou null ceiling $16\pi/3$. (b)~Fixed-rest-mass decoherence slope $\frac{\gamma_L^2}{4\pi^2}I_\vel(\beta)$ versus Lorentz factor $\gamma_L$, approaching the ultra-relativistic asymptote $\frac{4}{3\pi}\gamma_L^2$.}
+\label{fig:rel_linear}
+\end{figure}
+
+\Cref{fig:frullani_ir,fig:rel_linear} confirm \Cref{thm:decoherence}. In $65$-digit ARB arithmetic, the Gaussian and $\sech^2$ Frullani identities at $\omega_\IR\tau=10^{-18}$ hold to $4.31\times 10^{-63}$ and $4.89\times 10^{-62}$, respectively, and \eqref{eq:Ivel_exact} matches direct quadrature at $\beta\in\{\frac{1}{2},\frac{9}{10}\}$ to $1.75\times 10^{-63}$.
+
+\section{Finite-Band Interferometric Roll-Off and Le~Cam Stacking Floor}\label{sec:snr_stacking}
+
+We now turn to interferometric detection of gravitational-wave memory \cite{FlanaganHughes98,Lasky16,Hubner20,CheungLaskyThrane24}. A finite-duration memory rise with characteristic timescale $\tau > 0$ \leavevmode\phantomsection\label{nt:taurise}and step amplitude $\Delta h > 0$ \leavevmode\phantomsection\label{nt:deltah}is modeled by the smooth hyperbolic-tangent step
+\begin{equation}\label{eq:tanh_step}
+h_\mem(t) = \frac{1}{2}\Delta h\,\bigl(1 + \tanh(t/\tau)\bigr),\qquad
+\dot{h}_\mem(t) = \frac{\Delta h}{2\tau}\sech^2(t/\tau),
+\end{equation}
+whose positive-frequency Fourier transform ($\tilde{g}(f) = \int_\R g(t)e^{2\pi i f t}\,dt$) is $|\tilde{h}_\mem(f)| = \frac{\Delta h}{2\pi f}\frac{\pi^2 f\tau}{\sinh(\pi^2 f\tau)}$. For a detector with one-sided noise power spectral density $S_n(f) > 0$ \leavevmode\phantomsection\label{nt:Snf}above low-frequency cutoff $f_\low > 0$ \leavevmode\phantomsection\label{nt:flow}, the optimal matched-filter SNR $\rho_\mem(\tau) \ge 0$ \leavevmode\phantomsection\label{nt:rhomem}is defined by
+\begin{equation}\label{eq:snr_general}
+\rho_\mem^2(\tau) = 4\int_{f_\low}^\infty \frac{|\tilde{h}_\mem(f)|^2}{S_n(f)}\,df
+= \pi^2\tau^2(\Delta h)^2\int_{f_\low}^\infty \frac{df}{S_n(f)\sinh^2(\pi^2 f\tau)}.
+\end{equation}
+
+\begin{theorem}[Exact Bernoulli/Bose--Einstein finite-band SNR roll-off]\label{thm:bernoulli_rolloff}
+For the smooth hyperbolic-tangent memory step \eqref{eq:tanh_step} observed above cutoff $f_\low > 0$:
+\begin{enumerate}
+\item \emph{Exact flat-noise closed form.} On a flat-noise band $S_n(f)\equiv S_0$ ($f\ge f_\low$) \leavevmode\phantomsection\label{nt:S0}, the impulsive ($\tau\to 0^+$) squared SNR is $\rho_{\mem,\flatn}^2(0) = (\Delta h)^2/(\pi^2 S_0 f_\low)$ and for every $\tau > 0$ with dimensionless roll-off variable \leavevmode\phantomsection\label{nt:xroll}$x := 2\pi^2 f_\low\tau$,
+\begin{equation}\label{eq:bernoulli_snr}
+\rho_{\mem,\flatn}^2(\tau)
+= \frac{2\tau(\Delta h)^2}{S_0\bigl(e^{2\pi^2 f_\low\tau} - 1\bigr)},\qquad
+\frac{\rho_{\mem,\flatn}^2(\tau)}{\rho_{\mem,\flatn}^2(0)}
+= \frac{x}{e^x - 1}.
+\end{equation}
+In particular, the exact roll-off knee $x=1$ occurs at $f_\low\tau = \frac{1}{2\pi^2} \approx 0.05066$ (where $\rho_\mem^2(\tau)/\rho_\mem^2(0) = (e-1)^{-1}\approx 0.5820$), and for $f_\low\tau \gg (2\pi^2)^{-1}$ the memory SNR suffers exponential suppression $\rho_{\mem,\flatn}(\tau) \sim \sqrt{2\tau/S_0}\,\Delta h\,e^{-\pi^2 f_\low\tau}$.
+\item \emph{General noise-curve ceiling.} For any detector PSD satisfying $S_n(f) \ge S_{\min} > 0$ on $[f_\low,\infty)$ \leavevmode\phantomsection\label{nt:Smin},
+\begin{equation}\label{eq:general_psd_ceil}
+\rho_\mem^2(\tau) \le \frac{2\tau(\Delta h)^2}{S_{\min}\bigl(e^{2\pi^2 f_\low\tau} - 1\bigr)},
+\end{equation}
+forcing an exponential high-mass horizon cutoff whenever the detector cutoff $f_\low$ exceeds the knee frequency $f_{\mathrm{knee}} := (2\pi^2\tau)^{-1}$ \leavevmode\phantomsection\label{nt:fknee}(equivalently, whenever the merger rise timescale $\tau \propto G M_\tot/c^3$ exceeds $(2\pi^2 f_\low)^{-1}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Substituting $s = \pi^2 f\tau$ ($ds = \pi^2\tau\,df$) into \eqref{eq:snr_general} with $S_n(f)\equiv S_0$ gives
+\[
+\rho_{\mem,\flatn}^2(\tau)
+= \frac{\tau(\Delta h)^2}{S_0}\int_{\pi^2 f_\low\tau}^\infty \frac{ds}{\sinh^2 s}
+= \frac{\tau(\Delta h)^2}{S_0}\bigl(\coth(\pi^2 f_\low\tau) - 1\bigr)
+= \frac{2\tau(\Delta h)^2}{S_0\bigl(e^{2\pi^2 f_\low\tau} - 1\bigr)},
+\]
+since $\coth s - 1 = 2/(e^{2s}-1)$. Dividing by $\rho_{\mem,\flatn}^2(0) = \lim_{\tau\to 0^+}\rho_{\mem,\flatn}^2(\tau) = (\Delta h)^2/(\pi^2 S_0 f_\low)$ proves \eqref{eq:bernoulli_snr}. (2) Bounding $S_n(f)^{-1}\le S_{\min}^{-1}$ inside \eqref{eq:snr_general} directly yields \eqref{eq:general_psd_ceil}.
+\end{proof}
+
+Because a single stellar-mass binary black hole at design aLIGO sensitivity typically has $\rho_\mem < 1$, current searches stack $N$ catalog events \cite{Lasky16,Hubner20,Hubner21,CheungLaskyThrane24}. Let $\{Y_k\}_{k=1}^N$ \leavevmode\phantomsection\label{nt:Yk}be independent unit-variance Gaussian matched-filter statistics for $N$ events \leavevmode\phantomsection\label{nt:Ncat}with known memory SNRs $\{\rho_k\}_{k=1}^N$ ($\rho_k > 0$) \leavevmode\phantomsection\label{nt:rhok}: under $H_0$ ($P_0$), $Y_k\sim\mathcal{N}(0,1)$; under sign-resolved coherent stacking $H_1^\coh$ ($P_\coh$), $Y_k\sim\mathcal{N}(s_k\rho_k,1)$ with known signs $s_k\in\{-1,+1\}$; under sign-unresolved incoherent stacking $H_1^\incoh$ ($P_\incoh$), the signs $s_k$ are independent uniform Rademacher random variables, so $Y_k \sim \frac{1}{2}\mathcal{N}(\rho_k,1) + \frac{1}{2}\mathcal{N}(-\rho_k,1)$ \leavevmode\phantomsection\label{nt:P0Pincoh}.
+
+\begin{theorem}[Exact Le~Cam $\chi^2$ stacking ceiling and quadratic sample-size separation]\label{thm:lecam_stacking}
+In the independent catalog model $\{Y_k\}_{k=1}^N$ with single-event memory SNRs $\{\rho_k\}_{k=1}^N$:
+\begin{enumerate}
+\item \emph{Exact incoherent likelihood ratio and Pearson $\chi^2$ divergence.} The optimal Neyman--Pearson likelihood ratio $\Lambda_\incoh := dP_\incoh/dP_0$ \leavevmode\phantomsection\label{nt:LamIncoh}and exact Pearson $\chi^2$ divergence $\chi^2(P_\incoh\|P_0) := \E_{P_0}[(\Lambda_\incoh-1)^2]$ \leavevmode\phantomsection\label{nt:chi2div}are
+\begin{equation}\label{eq:exact_chi2}
+\Lambda_\incoh(Y) = \prod_{k=1}^{N} e^{-\rho_k^2/2}\cosh(\rho_k Y_k),\qquad
+\chi^2(P_\incoh\|P_0) = \prod_{k=1}^{N}\cosh(\rho_k^2) - 1 \le \exp\!\left(\frac{1}{2}\sum_{k=1}^{N}\rho_k^4\right) - 1.
+\end{equation}
+\item \emph{Unconditional Le~Cam detection ceiling and sample-size floor.} Every measurable test $\phi:\R^N\to[0,1]$ of false-alarm level $\alpha = \E_{P_0}[\phi]$ \leavevmode\phantomsection\label{nt:alphafa}satisfies
+\begin{equation}\label{eq:lecam_power_ceil}
+\E_{P_\incoh}[\phi] - \alpha
+\le \TV(P_\incoh, P_0)
+\le \frac{1}{2}\sqrt{\prod_{k=1}^{N}\cosh(\rho_k^2) - 1}
+\le \frac{1}{2}\sqrt{\exp\!\left(\frac{1}{2}\sum_{k=1}^{N}\rho_k^4\right) - 1}.
+\end{equation}
+Achieving detection power $\E_{P_\incoh}[\phi] \ge \alpha + \delta$ ($\delta\in(0,1-\alpha)$) requires unconditionally
+\begin{equation}\label{eq:lecam_sample_floor}
+\sum_{k=1}^{N}\rho_k^4 \ge 2\ln(1+4\delta^2),
+\end{equation}
+and for equal-SNR events $\rho_k = \rho_0$, $N_\incoh \ge \ln(1+4\delta^2)/\ln\cosh(\rho_0^2) \ge 2\ln(1+4\delta^2)/\rho_0^4$, compared to coherent stacking $\rho_\coh = \sqrt{N}\rho_0$ ($N_\coh \asymp \rho_0^{-2}$)—a sharp $N_\incoh/N_\coh \asymp \rho_0^{-2}$ penalty.
+\item \emph{Matching quadratic statistic.} The locally optimal quadratic statistic $T_\quadt := \sum_{k=1}^{N}\rho_k^2(Y_k^2 - 1)$ \leavevmode\phantomsection\label{nt:Tquad}has $\E_{P_0}[T_\quadt]=0$, $\Var_{P_0}(T_\quadt) = 2\sum_{k=1}^{N}\rho_k^4$, and $\E_{P_\incoh}[T_\quadt] = \sum_{k=1}^{N}\rho_k^4$, achieving exact deflection ratio $\mathrm{SNR}_\quadt = \frac{1}{\sqrt{2}}\bigl(\sum_{k=1}^{N}\rho_k^4\bigr)^{1/2}$ and matching \eqref{eq:lecam_sample_floor} up to an explicit constant.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Averaging the Gaussian density ratio $\exp(\pm\rho_k Y_k - \rho_k^2/2)$ over $s_k\in\{-1,+1\}$ yields $\Lambda_\incoh$ in \eqref{eq:exact_chi2}. By independence across $k=1,\dots,N$,
+\[
+1 + \chi^2(P_\incoh\|P_0) = \E_{P_0}[\Lambda_\incoh^2] = \prod_{k=1}^{N} e^{-\rho_k^2}\,\E_{Z\sim\mathcal{N}(0,1)}\bigl[\cosh^2(\rho_k Z)\bigr].
+\]
+Using $\cosh^2(\rho Z) = \frac{1}{2}(1 + \cosh(2\rho Z))$ and the Gaussian moment-generating function $\E[e^{\pm 2\rho Z}] = e^{2\rho^2}$ gives $e^{-\rho^2}\E[\cosh^2(\rho Z)] = \frac{1}{2}(e^{-\rho^2}+e^{\rho^2}) = \cosh(\rho^2)$. For every $t\ge 0$, termwise comparison of Taylor series gives $\cosh(t) = \sum_{m=0}^\infty \frac{t^{2m}}{(2m)!} \le \sum_{m=0}^\infty \frac{t^{2m}}{2^m m!} = e^{t^2/2}$, yielding the upper bound in \eqref{eq:exact_chi2}.
+
+(2) By definition of total variation and Cauchy--Schwarz, for any test $\phi:\R^N\to[0,1]$,
+\begin{align*}
+\E_{P_\incoh}[\phi] - \E_{P_0}[\phi]
+&\le \TV(P_\incoh, P_0)
+= \frac{1}{2}\E_{P_0}\bigl[|\Lambda_\incoh - 1|\bigr] \\
+&\le \frac{1}{2}\sqrt{\E_{P_0}\bigl[(\Lambda_\incoh-1)^2\bigr]}
+= \frac{1}{2}\sqrt{\chi^2(P_\incoh\|P_0)},
+\end{align*}
+establishing \eqref{eq:lecam_power_ceil}. Setting $\frac{1}{2}\sqrt{\exp(\frac{1}{2}\sum\rho_k^4)-1} \ge \delta$ rearranges to \eqref{eq:lecam_sample_floor}; for equal $\rho_k=\rho_0$, $\cosh(\rho_0^2)^N - 1 \ge 4\delta^2$ gives $N \ge \ln(1+4\delta^2)/\ln\cosh(\rho_0^2) \ge 2\ln(1+4\delta^2)/\rho_0^4$.
+
+(3) Under $P_0$, $Y_k^2-1$ has mean $0$ and variance $2$; under $P_\incoh$, $\E_{P_\incoh}[Y_k^2] = \E[(Z+s_k\rho_k)^2] = 1 + \rho_k^2$, so $\E_{P_\incoh}[T_\quadt] = \sum\rho_k^4$ and $\Var_{P_0}(T_\quadt) = 2\sum\rho_k^4$, giving $\mathrm{SNR}_\quadt = 2^{-1/2}(\sum\rho_k^4)^{1/2}$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig07_finite_band_snr_rolloff.pdf}
+\caption{Exact finite-band SNR roll-off (\Cref{thm:bernoulli_rolloff}). (a)~Flat-noise retention factor $\rho_\mem^2(\tau)/\rho_\mem^2(0)$ for the $\tanh$ step ($x/(e^x-1)$), Gaussian $\operatorname{erf}$ step, and one-sided exponential step, with the exact knee $f_\low\tau=(2\pi^2)^{-1}\approx 0.0507$. (b)~Single-event edge-on BBH memory SNR versus $M_\tot$ at $D_L=500\,\mathrm{Mpc}$ ($\varepsilon_\rad=0.048$, $\tau=20GM_\tot/c^3$) for analytic aLIGO ($f_\low=15\,\mathrm{Hz}$) and ET-D ($f_\low=3\,\mathrm{Hz}$) curves compared against the impulsive ($\tau\to 0$) limit.}
+\label{fig:snr_rolloff}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig08_coherent_vs_incoherent_stacking.pdf}
+\caption{Coherent versus incoherent catalog stacking (\Cref{thm:lecam_stacking}). (a)~Monte Carlo detection power ($4000$ trials, $\rho_0=0.25$, $\alpha=0.05$) for sign-resolved coherent stacking, optimal incoherent likelihood $\Lambda_\incoh$, and quadratic statistic $T_\quadt$, bounded strictly by the exact Le~Cam ceiling $\alpha + \frac{1}{2}\sqrt{\cosh(\rho_0^2)^N - 1}$ (at $N=100$: coherent $0.810$, incoherent $0.128$, Le~Cam ceiling $0.282$). (b)~Required catalog size versus $\rho_0$, showing the exact quadratic-test penalty $N_\quadt/N_\coh = 2/\rho_0^2$ ($200\times$ at $\rho_0=0.1$).}
+\label{fig:stacking}
+\end{figure}
+
+\Cref{fig:snr_rolloff,fig:stacking} verify \Cref{thm:bernoulli_rolloff,thm:lecam_stacking}; in $65$-digit ARB arithmetic, \eqref{eq:bernoulli_snr} holds to $6.63\times 10^{-64}$ ($x\in\{\frac{1}{2},2,5\}$) and the single-event $\chi^2$ identity $e^{-\rho^2}\E[\cosh^2(\rho Z)]=\cosh(\rho^2)$ holds to $1.48\times 10^{-63}$.
+
+\section{Thermodynamic Memory Ceilings and Multi-Band Benchmarks}\label{sec:hawking_bench}
+
+Combining \Cref{thm:spectral_ceilings} with Hawking's black-hole area theorem \cite{Christodoulou70,Hawking71} yields a parameter-free thermodynamic ceiling on the gravitational-wave memory of any binary black-hole merger, which we benchmark against published LIGO--Virgo and LISA merger scales.
+
+\begin{theorem}[Thermodynamic Hawking area ceiling for binary black-hole memory]\label{thm:hawking_memory}
+Consider the coalescence at cosmological redshift $z \ge 0$ \leavevmode\phantomsection\label{nt:zred}of two initially widely separated Kerr black holes with redshifted (detector-frame) masses $M_1, M_2 > 0$ (detector-frame total mass $M_\tot := M_1 + M_2 = (1+z)M_\tot^{\mathrm{src}}$ \leavevmode\phantomsection\label{nt:Mtot}, symmetric mass ratio $\eta := M_1 M_2/M_\tot^2\in(0,1/4]$ \leavevmode\phantomsection\label{nt:etasym}) and dimensionless spins $\chi_1,\chi_2\in[0,1]$ \leavevmode\phantomsection\label{nt:chispin}into a final Kerr black hole of detector-frame mass $M_f$ and spin $\chi_f\in[0,1]$, radiating detector-frame energy $E_\rad = (1+z)E_\rad^{\mathrm{src}} \le (M_\tot - M_f)c^2$ (with equality for an initially parabolic encounter and strict inequality for bound inspirals). Then:
+\begin{enumerate}
+\item \emph{Area-theorem radiation ceiling.} The radiated energy fraction $\varepsilon_\rad := E_\rad/(M_\tot c^2)$ \leavevmode\phantomsection\label{nt:epsrad}obeys
+\begin{equation}\label{eq:eps_hawking}
+\varepsilon_\rad \le 1 - \sqrt{\frac{M_1^2(1+\sqrt{1-\chi_1^2}) + M_2^2(1+\sqrt{1-\chi_2^2})}{2 M_\tot^2}}.
+\end{equation}
+For equal spins $\chi_1=\chi_2=\chi$, this simplifies to $\varepsilon_\rad \le \varepsilon_{\max}(\eta,\chi)$ \leavevmode\phantomsection\label{nt:epsmax}where
+\[
+\varepsilon_{\max}(\eta,\chi) := 1 - \sqrt{\frac{1}{2}(1-2\eta)\bigl(1+\sqrt{1-\chi^2}\bigr)},
+\]
+giving $\varepsilon_{\max}(1/4,0) = 1 - 2^{-1/2} \approx 0.2929$ (equal-mass Schwarzschild) and $\varepsilon_{\max}(1/4,1) = 1/2$ (equal-mass extremal Kerr).
+\item \emph{Universal thermodynamic memory ceilings.} At luminosity distance $D_L$ \leavevmode\phantomsection\label{nt:DL}, the sky-averaged RMS gravitational-wave memory obeys
+\begin{align}\label{eq:therm_mem_ceil}
+\|h_\mem\|_\rms &\le \sqrt{\frac{16}{3}}\,\varepsilon_{\max}(\eta,\chi)\,\frac{G M_\tot}{c^2 D_L}\quad (\text{general}),\nonumber\\
+\|h_\mem\|_\rms &\le 2\,\varepsilon_{\max}(\eta,\chi)\,\frac{G M_\tot}{c^2 D_L}\quad (\text{zero-recoil}),
+\end{align}
+and for $(2,\pm 2)$-dominated quasi-circular mergers,
+\begin{equation}\label{eq:bbh_therm_ceil}
+\|h_\mem^\BBH\|_\rms = \sqrt{\frac{10801}{39690}}\,\varepsilon_\rad\,\frac{G M_\tot}{c^2 D_L}
+\le \sqrt{\frac{10801}{39690}}\,\varepsilon_{\max}(\eta,\chi)\,\frac{G M_\tot}{c^2 D_L}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) A Kerr black hole of mass $M$ and spin $\chi\in[0,1]$ has horizon area $A(M,\chi) = \frac{8\pi G^2 M^2}{c^4}(1+\sqrt{1-\chi^2})$ \cite{Christodoulou70}. By Hawking's area theorem \cite{Hawking71}, $A(M_f,\chi_f) \ge A(M_1,\chi_1) + A(M_2,\chi_2)$. Since $1+\sqrt{1-\chi_f^2}\le 2$, we obtain
+\[
+2 M_f^2 \ge M_1^2\bigl(1+\sqrt{1-\chi_1^2}\bigr) + M_2^2\bigl(1+\sqrt{1-\chi_2^2}\bigr),
+\]
+whence $\varepsilon_\rad \le 1 - M_f/M_\tot$ yields \eqref{eq:eps_hawking}. When $\chi_1=\chi_2=\chi$, $(M_1^2+M_2^2)/M_\tot^2 = 1-2\eta$ gives $\varepsilon_{\max}(\eta,\chi)$. (2) Substituting $E_\rad = \varepsilon_\rad M_\tot c^2 \le \varepsilon_{\max} M_\tot c^2$ into \Cref{thm:spectral_ceilings}(3)--(4) directly yields \eqref{eq:therm_mem_ceil}--\eqref{eq:bbh_therm_ceil} (using $16\cdot\frac{10801}{635040}=\frac{10801}{39690}$).
+\end{proof}
+
+\begin{table}[tbp]
+\centering
+\caption{Exact redshifted memory amplitudes, detector-frame roll-off knees $f_{\mathrm{knee}}=(2\pi^2\tau)^{-1}$ ($\tau = 20GM_f/c^3$ with detector-frame masses $M=(1+z)M^{\mathrm{src}}$), and matched-filter SNRs for published GW150914 ($z=0.09$ \cite{Abbott16GW150914}), GW190521 ($z=0.82$ \cite{Abbott20GW190521}), and $10^6\,M_\odot^{\mathrm{src}}$ $z=1$ LISA benchmarks ($M_\tot^{\mathrm{det}}, E_\rad^{\mathrm{det}}$ in $M_\odot$, $D_L$ in $\mathrm{Mpc}$) under edge-on $(2,\pm 2)$ Favata memory \eqref{eq:bbh_exact} and analytic aLIGO, ET-D \cite{Hild11ET}, and LISA \cite{RobsonCornishLiu19} sensitivity curves.}
+\label{tab:benchmarks}
+\footnotesize
+\begin{tabular}{@{}l@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{}}
+\toprule
+\textbf{Benchmark} & $M_\tot^{\mathrm{det}},\,E_\rad^{\mathrm{det}}$ & $D_L$ & $\Delta h_+^{\mathrm{edge}}$ & $\tau\,(\mathrm{ms})$ / $f_{\mathrm{knee}}$ & $\rho_\mem^{\mathrm{exact}}$ & $\rho_\mem^{\mathrm{exact}}/\rho_\mem^{\imp}$ \\
+\midrule
+GW150914 ($z=0.09$, aLIGO) & $70.9,\,3.27$ & $410$ & $2.70\times 10^{-22}$ & $6.66$ / $7.61\,\mathrm{Hz}$ & $0.526$ & $0.127$ \\
+GW150914 ($z=0.09$, ET-D) & $70.9,\,3.27$ & $410$ & $2.70\times 10^{-22}$ & $6.66$ / $7.61\,\mathrm{Hz}$ & $9.15$ & $0.222$ \\
+GW190521 ($z=0.82$, aLIGO) & $273,\,13.8$ & $5300$ & $8.85\times 10^{-23}$ & $25.5$ / $1.98\,\mathrm{Hz}$ & $0.00802$ & $0.00592$ \\
+GW190521 ($z=0.82$, ET-D) & $273,\,13.8$ & $5300$ & $8.85\times 10^{-23}$ & $25.5$ / $1.98\,\mathrm{Hz}$ & $0.960$ & $0.0711$ \\
+SMBBH $10^6 M_\odot^{\mathrm{src}}$ ($z=1$, LISA) & $2\times 10^6,10^5$ & $6600$ & $5.14\times 10^{-19}$ & $1.87\times 10^5$ / $0.271\,\mathrm{mHz}$ & $28.1$ & $0.114$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:benchmarks} and \Cref{fig:hawking_ceil,fig:multiband_obs} confront \Cref{thm:bernoulli_rolloff,thm:lecam_stacking,thm:hawking_memory} with published astrophysical merger scales. Two quantitative lessons stand out. First, even at design aLIGO sensitivity ($f_\low=15\,\mathrm{Hz}$), finite redshifted merger duration reduces the edge-on memory SNR of a GW150914-like merger ($z=0.09$) from an impulsive estimate of $4.14$ to $0.526$ ($12.7\%$ retention, since $f_{\mathrm{knee}}=7.61\,\mathrm{Hz} < f_\low$), and suppresses a heavy GW190521-like merger ($z=0.82$, $f_{\mathrm{knee}}=1.98\,\mathrm{Hz}$) to $0.59\%$ of its impulsive value ($\rho_\mem = 0.00802$). Lowering the seismic cutoff to $f_\low=3\,\mathrm{Hz}$ in Einstein Telescope ET-D boosts GW150914 to a single-event detection $\rho_\mem=9.15$, while a $10^6\,M_\odot^{\mathrm{src}}$ merger at $z=1$ reaches $\rho_\mem=28.1$ in LISA \cite{RobsonCornishLiu19}. Second, combining \Cref{thm:lecam_stacking} with $\rho_0\approx 0.1$--$0.25$ explains why unknown-sign incoherent stacking incurs a $N_\quadt/N_\coh = 2/\rho_0^2 \approx 32$--$200\times$ sample-size penalty relative to sign-resolved coherent stacking via higher-mode inclination inference \cite{Lasky16,Hubner20,CheungLaskyThrane24} (growing to $10^3\times$ for $\rho_0 \approx 0.045$). \Cref{fig:decoherence_phase} maps the soft-graviton decoherence phase boundary across observation ratio $1/(\omega_\IR\tau_\eff)$ and velocity $\beta=v/c$, and \Cref{fig:precision} summarizes all double-precision and $65$-digit ARB verification checks.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig09_thermodynamic_hawking_memory_ceiling.pdf}
+\caption{Thermodynamic Hawking area ceilings on binary black-hole memory (\Cref{thm:hawking_memory}). (a)~Maximum radiated energy fraction $\varepsilon_{\max}(\eta,\chi)$ versus initial spin $\chi$ for mass ratios $q=1,1/2,1/5$. (b)~Sky-RMS memory ceilings versus published GW150914 \cite{Abbott16GW150914} and GW190521 \cite{Abbott20GW190521} $(2,\pm 2)$ estimates, showing both mergers sitting roughly an order of magnitude below the quasi-circular thermodynamic ceiling and over twenty times below the universal burst ceiling.}
+\label{fig:hawking_ceil}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig10_multiband_detector_observability.pdf}
+\caption{Multi-band memory spectra and single-event detection horizons (\Cref{thm:bernoulli_rolloff,tab:benchmarks}). (a)~Characteristic memory strain $h_c(f)=2f|\tilde{h}_\mem(f)|$ for GW150914, GW190521, and a $10^6\,M_\odot$ $z=1$ SMBBH overlaid on analytic aLIGO, ET-D \cite{Hild11ET}, and LISA \cite{RobsonCornishLiu19} noise curves $\sqrt{f S_n(f)}$. (b)~Single-event horizon distance $D_L(M_\tot)$ ($\varepsilon_\rad=0.048$, edge-on) for aLIGO ($\rho_\mem=1$) and ET-D / LISA ($\rho_\mem=5$), demonstrating the high-mass exponential turnover imposed by \eqref{eq:general_psd_ceil}.}
+\label{fig:multiband_obs}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig11_soft_decoherence_landscape.pdf}
+\caption{Soft-graviton decoherence phase boundary and linear-versus-nonlinear efficiency (\Cref{thm:decoherence}). (a)~Threshold radiated energy $E_\rad/E_\Pl$ for $|\langle\Psi_1|\Psi_2\rangle|=e^{-1}$ ($\|N_\Delta\|_\AS^2=2$) versus $1/(\omega_\IR\tau_\eff)$ across forty decades. (b)~Ratio $I_\vel(\beta)/(16\pi/3)$ of linear-memory decoherence (at fixed total energy $E=\gamma_L Mc^2$) to the universal null ceiling, crossing the quasi-circular BBH efficiency $\frac{10801}{211680}=0.0510$ near $\beta\approx 0.60$.}
+\label{fig:decoherence_phase}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig12_verification_precision_summary.pdf}
+\caption{Verification precision summary $-\log_{10}(\mathrm{error})$ from \texttt{code/verify\_and\_plot.py} ($5.51\,\mathrm{s}$ runtime). Top two bars: double-precision checks (direct 2D $S^2$ Gram quadrature $1.17\times 10^{-4}$ and $E$--$B$ orthogonality $3.45\times 10^{-17}$, floored at IEEE-754 float64 machine epsilon $2.22\times 10^{-16}$). Bottom eight bars: $65$-digit \texttt{python-flint} ARB checks across Lemma~\ref{lem:jl4} and Theorems~\ref{thm:spectral_ceilings}--\ref{thm:lecam_stacking} ($61.3$--$65.1$ decimal digits).}
+\label{fig:precision}
+\end{figure}
+
+\section{Open Problems}\label{sec:open}
+
+Four concrete mathematical and astrophysical problems remain open beyond the five theorems proved here:
+\begin{enumerate}
+\item \emph{Sharp $L^p(S^2)$ ($p\ne 2$) and pointwise $L^\infty(S^2)$ ceilings for bounded-recoil radiation measures.} \Cref{thm:gram_kernel}(4) resolves the sharp $L^2(S^2)$ ceiling $\|\mathcal{K}\mathcal{F}\|_{L^2}^2 \le \pi E_\rad^2(1+\alpha_{\mathrm{rec}}^2/3)$ at any fixed linear-momentum recoil $\alpha_{\mathrm{rec}} = c\|\mathbf{P}_\rad\|/E_\rad\in[0,1]$. Determining the sharp $L^\infty(S^2)$ (maximum sky-strain) and general $L^p(S^2)$ ($p\ne 2$) ceilings of $\mathcal{K}\mathcal{F}$ under the same recoil constraint remains open.
+\item \emph{Non-factorized time--angle news and dynamical BMS frame fixing.} \Cref{thm:decoherence}(1)--(2) factorizes the difference news as $\Delta C_{AB}(\hat{n})w(u)$. Extending the exact Frullani separation \eqref{eq:frullani_exact} and Planck-scale ceilings to strongly precessing or eccentric mergers whose angular flux $\mathcal{F}(u,\hat{n}')$ rotates rapidly during ringdown \cite{Mitman24Review} is open.
+\item \emph{Exact Le~Cam stacking bounds under partial sign inference.} \Cref{thm:lecam_stacking} treats the two extremal regimes of known signs ($P_\coh$) and uniform unknown signs ($P_\incoh$). Deriving the exact $\chi^2$ divergence and optimal test when higher-mode waveform inference supplies event-dependent sign posteriors $p_k = \mathbb{P}(s_k=+1)\in(\frac{1}{2},1)$ \cite{CheungLaskyThrane24} and non-Gaussian glitch backgrounds remains open.
+\item \emph{Cosmological-constant and de~Sitter memory spectral bounds.} Extending \Cref{thm:spectral_ceilings,thm:gram_kernel} to spacetimes with positive cosmological constant $\Lambda > 0$ \cite{AshtekarBongaKesavan15}—where spacelike $\scri$ replaces null infinity and the conformal-sphere Green's function acquires $\Lambda$-dependent redshift modifications—remains open.
+\end{enumerate}
+
+\section*{Code and Data Availability}
+{\sloppy
+Reference metadata (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the double-precision and $65$-digit ARB verification and twelve-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable numerical outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are posted at \url{https://github.com/yspennstate/bms-gravitational-memory-soft-decoherence}, and a description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. No external raw interferometric strain time series were modified or generated; the proofs are purely analytical and do not depend on numerical computation.
+\par}
+
+\section*{Acknowledgments}
+{\sloppy
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+\par}
+
+\section*{Funding}
+{\emergencystretch=1em
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par}
+
+\section*{Declaration of Competing Interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of Generative AI and AI-Assisted Technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 27 December 2026) developed and drafted the proofs of \Cref{lem:jl4,thm:spectral_ceilings,thm:gram_kernel,thm:spin_memory,thm:decoherence,thm:bernoulli_rolloff,thm:lecam_stacking,thm:hawking_memory}, verified the $48$ external bibliographic records via live Crossref queries (alongside the $3$ Math Brain and Brain Framework references), implemented and ran the self-contained verification and twelve-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and prepared the LaTeX manuscript and linked notation table. These proofs build on prior results of Bondi, van~der~Burg, Metzner, Sachs, Peters, Mathews, Weinberg, Newman, Penrose, Goldberg, Macfarlane, Rohrlich, Sudarshan, Christodoulou, Hawking, Ashtekar, Streubel, Braginsky, Thorne, Wiseman, Will, Blanchet, Damour, Klainerman, Flanagan, Hughes, Wald, Zoupas, Favata, Hild, Bieri, Garfinkle, Strominger, Bonga, Kesavan, Abbott, Lasky, Thrane, Levin, Blackman, Chen, Perry, Zhiboedov, Pasterski, Carney, Chaurette, Neuenfeld, Semenoff, Nichols, Robson, Cornish, Liu, Comp\`ere, Oliveri, Seraj, H\"ubner, Talbot, Mitman, Moxon, Scheel, Teukolsky, Boyle, Deppe, Kidder, Throwe, Danielson, Satishchandran, Grant, Sun, Baker, Johnson, Madison, Siemens, Cheung, Agazie, Arzoumanian, and Kudler-Flam. A Claude session (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, 27 December 2026) audited an earlier draft, checking the proofs, astrophysical benchmarks, figures, and layout, and supplied the fixed-recoil $L^2$ corollary in \Cref{thm:gram_kernel}(4). No interactive theorem prover was used, and no person checked the proofs line by line. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Abbott16GW150914} B.~P.~Abbott et al.\ (LIGO Scientific Collaboration and Virgo Collaboration), Observation of gravitational waves from a binary black hole merger, \emph{Phys.\ Rev.\ Lett.} \textbf{116} (2016), 061102, doi:10.1103/PhysRevLett.116.061102.
+
+\bibitem{Abbott20GW190521} R.~Abbott et al.\ (LIGO Scientific Collaboration and Virgo Collaboration), GW190521: A binary black hole merger with a total mass of $150\,M_\odot$, \emph{Phys.\ Rev.\ Lett.} \textbf{125} (2020), 101102, doi:10.1103/PhysRevLett.125.101102.
+
+\bibitem{Abbott23GWTC3} R.~Abbott et al.\ (LIGO Scientific Collaboration, Virgo Collaboration, and KAGRA Collaboration), GWTC-3: Compact binary coalescences observed by LIGO and Virgo during the second part of the third observing run, \emph{Phys.\ Rev.\ X} \textbf{13} (2023), 041039, doi:10.1103/PhysRevX.13.041039.
+
+\bibitem{Agazie24NANOGravMem} G.~Agazie et al.\ (NANOGrav Collaboration), The NANOGrav 12.5~yr data set: Search for gravitational wave memory, \emph{Astrophys.\ J.} \textbf{963} (2024), 61, doi:10.3847/1538-4357/ad0726.
+
+\bibitem{AshtekarBongaKesavan15} A.~Ashtekar, B.~Bonga, and A.~Kesavan, Asymptotics with a positive cosmological constant: I.~Basic framework, \emph{Class.\ Quantum Grav.} \textbf{32} (2015), 025004, doi:10.1088/0264-9381/32/2/025004.
+
+\bibitem{AshtekarStreubel81} A.~Ashtekar and M.~Streubel, Symplectic geometry of radiative modes and conserved quantities at null infinity, \emph{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{376} (1981), 585--607, doi:10.1098/rspa.1981.0109.
+
+\bibitem{BieriGarfinkle14} L.~Bieri and D.~Garfinkle, Perturbative and gauge invariant treatment of gravitational wave memory, \emph{Phys.\ Rev.\ D} \textbf{89} (2014), 084039, doi:10.1103/PhysRevD.89.084039.
+
+\bibitem{BlanchetDamour92} L.~Blanchet and T.~Damour, Hereditary effects in gravitational radiation, \emph{Phys.\ Rev.\ D} \textbf{46} (1992), 4304--4319, doi:10.1103/PhysRevD.46.4304.
+
+\bibitem{Bondi62} H.~Bondi, M.~G.~J.~van~der~Burg, and A.~W.~K.~Metzner, Gravitational waves in general relativity,~VII. Waves from axi-symmetric isolated systems, \emph{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{269} (1962), 21--52, doi:10.1098/rspa.1962.0161.
+
+\bibitem{BraginskyThorne87} V.~B.~Braginsky and K.~S.~Thorne, Gravitational-wave bursts with memory and experimental prospects, \emph{Nature} \textbf{327} (1987), 123--125, doi:10.1038/327123a0.
+
+\bibitem{Carney17} D.~Carney, L.~Chaurette, D.~Neuenfeld, and G.~W.~Semenoff, Infrared quantum information, \emph{Phys.\ Rev.\ Lett.} \textbf{119} (2017), 180502, doi:10.1103/PhysRevLett.119.180502.
+
+\bibitem{CheungLaskyThrane24} S.~Y.~Cheung, P.~D.~Lasky, and E.~Thrane, Does spacetime have memories? Searching for gravitational-wave memory in the third LIGO--Virgo--KAGRA gravitational-wave transient catalogue, \emph{Class.\ Quantum Grav.} \textbf{41} (2024), 115010, doi:10.1088/1361-6382/ad3ffe.
+
+\bibitem{Christodoulou70} D.~Christodoulou, Reversible and irreversible transformations in black-hole physics, \emph{Phys.\ Rev.\ Lett.} \textbf{25} (1970), 1596--1597, doi:10.1103/PhysRevLett.25.1596.
+
+\bibitem{Christodoulou91} D.~Christodoulou, Nonlinear nature of gravitation and gravitational-wave experiments, \emph{Phys.\ Rev.\ Lett.} \textbf{67} (1991), 1486--1489, doi:10.1103/PhysRevLett.67.1486.
+
+\bibitem{ChristodoulouKlainerman93} D.~Christodoulou and S.~Klainerman, \emph{The Global Nonlinear Stability of the Minkowski Space}, Princeton Mathematical Series \textbf{41}, Princeton University Press, Princeton, NJ, 1993, doi:10.1515/9781400863174.
+
+\bibitem{CompereOliveriSeraj18} G.~Comp\`ere, R.~Oliveri, and A.~Seraj, The Poincar\'e and BMS flux-balance laws with application to binary systems, \emph{J.\ High Energy Phys.} \textbf{2020} (2020), no.~10, 116, doi:10.1007/JHEP10(2020)116.
+
+\bibitem{DanielsonSatishchandranWald22} D.~L.~Danielson, G.~Satishchandran, and R.~M.~Wald, Gravitationally mediated entanglement: Newtonian field versus gravitons, \emph{Phys.\ Rev.\ D} \textbf{105} (2022), 086001, doi:10.1103/PhysRevD.105.086001.
+
+\bibitem{DanielsonSatishchandranWald23} D.~L.~Danielson, G.~Satishchandran, and R.~M.~Wald, Killing horizons decohere quantum superpositions, \emph{Phys.\ Rev.\ D} \textbf{108} (2023), 025007, doi:10.1103/PhysRevD.108.025007.
+
+\bibitem{Favata09} M.~Favata, Nonlinear gravitational-wave memory from binary black hole mergers, \emph{Astrophys.\ J.\ Lett.} \textbf{696} (2009), L159--L162, doi:10.1088/0004-637X/696/2/L159.
+
+\bibitem{Favata09PRD} M.~Favata, Post-Newtonian corrections to the gravitational-wave memory for quasicircular, inspiralling compact binaries, \emph{Phys.\ Rev.\ D} \textbf{80} (2009), 024002, doi:10.1103/PhysRevD.80.024002.
+
+\bibitem{Favata10} M.~Favata, The gravitational-wave memory effect, \emph{Class.\ Quantum Grav.} \textbf{27} (2010), 084036, doi:10.1088/0264-9381/27/8/084036.
+
+\bibitem{FlanaganHughes98} \'E.~\'E.~Flanagan and S.~A.~Hughes, Measuring gravitational waves from binary black hole coalescences. I.~Signal to noise for inspiral, merger, and ringdown, \emph{Phys.\ Rev.\ D} \textbf{57} (1998), 4535--4565, doi:10.1103/PhysRevD.57.4535.
+
+\bibitem{FlanaganNichols17} \'E.~\'E.~Flanagan and D.~A.~Nichols, Conserved charges of the extended Bondi--Metzner--Sachs algebra, \emph{Phys.\ Rev.\ D} \textbf{95} (2017), 044002, doi:10.1103/PhysRevD.95.044002.
+
+\bibitem{Goldberg67} J.~N.~Goldberg, A.~J.~Macfarlane, E.~T.~Newman, F.~Rohrlich, and E.~C.~G.~Sudarshan, Spin-$s$ spherical harmonics and $\eth$, \emph{J.\ Math.\ Phys.} \textbf{8} (1967), 2155--2161, doi:10.1063/1.1705135.
+
+\bibitem{GrantNichols23} A.~M.~Grant and D.~A.~Nichols, Outlook for detecting the gravitational-wave displacement and spin memory effects with current and future gravitational-wave detectors, \emph{Phys.\ Rev.\ D} \textbf{107} (2023), 064056, doi:10.1103/PhysRevD.107.064056.
+
+\bibitem{Hawking71} S.~W.~Hawking, Gravitational radiation from colliding black holes, \emph{Phys.\ Rev.\ Lett.} \textbf{26} (1971), 1344--1346, doi:10.1103/PhysRevLett.26.1344.
+
+\bibitem{HawkingPerryStrominger16} S.~W.~Hawking, M.~J.~Perry, and A.~Strominger, Soft hair on black holes, \emph{Phys.\ Rev.\ Lett.} \textbf{116} (2016), 231301, doi:10.1103/PhysRevLett.116.231301.
+
+\bibitem{Hild11ET} S.~Hild et al., Sensitivity studies for third-generation gravitational wave observatories, \emph{Class.\ Quantum Grav.} \textbf{28} (2011), 094013, doi:10.1088/0264-9381/28/9/094013.
+
+\bibitem{Hubner20} M.~H\"ubner, C.~Talbot, P.~D.~Lasky, and E.~Thrane, Measuring gravitational-wave memory in the first LIGO/Virgo gravitational-wave transient catalog, \emph{Phys.\ Rev.\ D} \textbf{101} (2020), 023011, doi:10.1103/PhysRevD.101.023011.
+
+\bibitem{Hubner21} M.~H\"ubner, P.~D.~Lasky, and E.~Thrane, Memory remains undetected: Updates from the second LIGO/Virgo gravitational-wave transient catalog, \emph{Phys.\ Rev.\ D} \textbf{104} (2021), 023004, doi:10.1103/PhysRevD.104.023004.
+
+\bibitem{KudlerFlamSatishchandranWald24} D.~L.~Danielson, J.~Kudler-Flam, G.~Satishchandran, and R.~M.~Wald, How to minimize the decoherence caused by black holes, \emph{Phys.\ Rev.\ D} \textbf{112} (2025), 025012, doi:10.1103/67vv-km43.
+
+\bibitem{Lasky16} P.~D.~Lasky, E.~Thrane, Y.~Levin, J.~Blackman, and Y.~Chen, Detecting gravitational-wave memory with LIGO: Implications of GW150914, \emph{Phys.\ Rev.\ Lett.} \textbf{117} (2016), 061102, doi:10.1103/PhysRevLett.117.061102.
+
+\bibitem{Mitman20} K.~Mitman, J.~Moxon, M.~A.~Scheel, S.~A.~Teukolsky, M.~Boyle, N.~Deppe, L.~E.~Kidder, and W.~Throwe, Computation of displacement and spin gravitational memory in numerical relativity, \emph{Phys.\ Rev.\ D} \textbf{102} (2020), 104007, doi:10.1103/PhysRevD.102.104007.
+
+\bibitem{Mitman24Review} K.~Mitman et al., A review of gravitational memory and BMS frame fixing in numerical relativity, \emph{Class.\ Quantum Grav.} \textbf{41} (2024), 223001, doi:10.1088/1361-6382/ad83c2.
+
+\bibitem{NewmanPenrose66} E.~T.~Newman and R.~Penrose, Note on the Bondi--Metzner--Sachs group, \emph{J.\ Math.\ Phys.} \textbf{7} (1966), 863--870, doi:10.1063/1.1931221.
+
+\bibitem{Nichols17} D.~A.~Nichols, Spin memory effect for compact binaries in the post-Newtonian approximation, \emph{Phys.\ Rev.\ D} \textbf{95} (2017), 084048, doi:10.1103/PhysRevD.95.084048.
+
+\bibitem{Nichols18} D.~A.~Nichols, Center-of-mass angular momentum and memory effect in asymptotically flat spacetimes, \emph{Phys.\ Rev.\ D} \textbf{98} (2018), 064032, doi:10.1103/PhysRevD.98.064032.
+
+\bibitem{PasterskiStromingerZhiboedov16} S.~Pasterski, A.~Strominger, and A.~Zhiboedov, New gravitational memories, \emph{J.\ High Energy Phys.} \textbf{2016} (2016), no.~12, 053, doi:10.1007/JHEP12(2016)053.
+
+\bibitem{PetersMathews63} P.~C.~Peters and J.~Mathews, Gravitational radiation from point masses in a Keplerian orbit, \emph{Phys.\ Rev.} \textbf{131} (1963), 435--440, doi:10.1103/PhysRev.131.435.
+
+\bibitem{RobsonCornishLiu19} T.~Robson, N.~J.~Cornish, and C.~Liu, The construction and use of LISA sensitivity curves, \emph{Class.\ Quantum Grav.} \textbf{36} (2019), 105011, doi:10.1088/1361-6382/ab1101.
+
+\bibitem{Sachs62} R.~K.~Sachs, Gravitational waves in general relativity,~VIII. Waves in asymptotically flat space-time, \emph{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{270} (1962), 103--126, doi:10.1098/rspa.1962.0206.
+
+\bibitem{Strominger14} A.~Strominger, On BMS invariance of gravitational scattering, \emph{J.\ High Energy Phys.} \textbf{2014} (2014), no.~7, 152, doi:10.1007/JHEP07(2014)152.
+
+\bibitem{StromingerZhiboedov16} A.~Strominger and A.~Zhiboedov, Gravitational memory, BMS supertranslations and soft theorems, \emph{J.\ High Energy Phys.} \textbf{2016} (2016), no.~1, 086, doi:10.1007/JHEP01(2016)086.
+
+\bibitem{Sun23PTAMem} J.~Sun, P.~T.~Baker, A.~D.~Johnson, D.~R.~Madison, and X.~Siemens, Implementation of an efficient Bayesian search for gravitational-wave bursts with memory in pulsar timing array~data, \emph{Astrophys.\ J.} \textbf{951} (2023), 121, doi:10.3847/1538-4357/acd2cc.
+
+\bibitem{Thorne92} K.~S.~Thorne, Gravitational-wave bursts with memory: The Christodoulou effect, \emph{Phys.\ Rev.\ D} \textbf{45} (1992), 520--524, doi:10.1103/PhysRevD.45.520.
+
+\bibitem{WaldZoupas00} R.~M.~Wald and A.~Zoupas, General definition of ``conserved quantities'' in general relativity and other theories of gravity, \emph{Phys.\ Rev.\ D} \textbf{61} (2000), 084027, doi:10.1103/PhysRevD.61.084027.
+
+\bibitem{Weinberg65} S.~Weinberg, Infrared photons and gravitons, \emph{Phys.\ Rev.} \textbf{140} (1965), B516--B524, doi:10.1103/PhysRev.140.B516.
+
+\bibitem{WisemanWill91} A.~G.~Wiseman and C.~M.~Will, Christodoulou's nonlinear gravitational-wave memory: Evaluation in the quadrupole approximation, \emph{Phys.\ Rev.\ D} \textbf{44} (1991), R2945--R2949, doi:10.1103/PhysRevD.44.R2945.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/math-brain-public}}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \mbox{\url{https://doi.org/10.5281/zenodo.24156239}}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/brain-framework-public}}.
+
+\end{thebibliography}
+}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.44\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.14\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$S^2$ & Unit round two-sphere with metric $q_{AB}$ & \cref{sec:setup} & \hyperref[nt:S2]{p.~\pageref*{nt:S2}} \\[5pt]
+$q_{AB}$ & Standard round metric tensor on $S^2$ & \cref{sec:setup} & \hyperref[nt:S2]{p.~\pageref*{nt:S2}} \\[5pt]
+$D_A$ & Levi-Civita covariant derivative on $(S^2,q_{AB})$ & \cref{sec:setup} & \hyperref[nt:S2]{p.~\pageref*{nt:S2}} \\[5pt]
+$\Delta_{S^2}$ & Scalar Laplacian $q^{AB}D_A D_B$ on $S^2$ & \cref{sec:setup} & \hyperref[nt:LapS2]{p.~\pageref*{nt:LapS2}} \\[5pt]
+$\epsilon_{AB}$ & Oriented area two-form on $(S^2,q_{AB})$ & \cref{sec:setup} & \hyperref[nt:epsAB]{p.~\pageref*{nt:epsAB}} \\[5pt]
+$d\Omega$ & Area element $\sin\theta\,d\theta\,d\phi$ on $S^2$ & \cref{sec:setup} & \hyperref[nt:dOmega]{p.~\pageref*{nt:dOmega}} \\[5pt]
+$\hat{n}$ & Unit sky direction vector on $S^2$ & \cref{sec:setup} & \hyperref[nt:nhat]{p.~\pageref*{nt:nhat}} \\[5pt]
+$\hat{\theta}$ & Polar orthonormal unit tangent vector on $S^2$ & \cref{sec:setup} & \hyperref[nt:thph]{p.~\pageref*{nt:thph}} \\[5pt]
+$\hat{\phi}$ & Azimuthal orthonormal unit tangent vector on $S^2$ & \cref{sec:setup} & \hyperref[nt:thph]{p.~\pageref*{nt:thph}} \\[5pt]
+$m^A$ & Complex null dyad vector $\frac{1}{\sqrt{2}}(\hat{\theta}^A+i\hat{\phi}^A)$ & \cref{sec:setup} & \hyperref[nt:mbar]{p.~\pageref*{nt:mbar}} \\[5pt]
+$\bar{m}^A$ & Complex conjugate null dyad vector $\frac{1}{\sqrt{2}}(\hat{\theta}^A-i\hat{\phi}^A)$ & \cref{sec:setup} & \hyperref[nt:mbar]{p.~\pageref*{nt:mbar}} \\[5pt]
+$e^+_{AB}$ & Plus-polarization symmetric trace-free basis tensor & \cref{sec:setup} & \hyperref[nt:epex]{p.~\pageref*{nt:epex}} \\[5pt]
+$e^\times_{AB}$ & Cross-polarization symmetric trace-free basis tensor & \cref{sec:setup} & \hyperref[nt:epex]{p.~\pageref*{nt:epex}} \\[5pt]
+$h$ & Complex spin-weight $-2$ strain $h_+ - i h_\times$ & \cref{sec:setup} & \hyperref[nt:hspin]{p.~\pageref*{nt:hspin}} \\[5pt]
+$h_+$ & Plus-polarization gravitational-wave strain & \cref{sec:setup} & \hyperref[nt:hspin]{p.~\pageref*{nt:hspin}} \\[5pt]
+$h_\times$ & Cross-polarization gravitational-wave strain & \cref{sec:setup} & \hyperref[nt:hspin]{p.~\pageref*{nt:hspin}} \\[5pt]
+$\scri$ & Future null infinity $\R_u\times S^2$ & \cref{sec:setup} & \hyperref[nt:scri]{p.~\pageref*{nt:scri}} \\[5pt]
+$u$ & Bondi retarded time coordinate on $\scri$ & \cref{sec:setup} & \hyperref[nt:ubondi]{p.~\pageref*{nt:ubondi}} \\[5pt]
+$r$ & Asymptotic luminosity distance from source & \cref{sec:setup} & \hyperref[nt:rlum]{p.~\pageref*{nt:rlum}} \\[5pt]
+$C_{AB}$ & Asymptotic Bondi shear tensor on $S^2$ & \cref{sec:setup} & \hyperref[nt:CAB]{p.~\pageref*{nt:CAB}} \\[5pt]
+$N_{AB}$ & Bondi news tensor $\partial_u C_{AB}$ & \cref{sec:setup} & \hyperref[nt:NAB]{p.~\pageref*{nt:NAB}} \\[5pt]
+$\Delta C_{AB}$ & Permanent asymptotic shear memory change & \cref{sec:setup} & \hyperref[nt:NAB]{p.~\pageref*{nt:NAB}} \\[5pt]
+$h_\mem$ & Permanent complex gravitational-wave memory strain & \cref{sec:setup} & \hyperref[nt:NAB]{p.~\pageref*{nt:NAB}} \\[5pt]
+$Y_{\ell m}$ & Orthonormal scalar spherical harmonics on $S^2$ & \cref{sec:setup} & \hyperref[nt:Ylm]{p.~\pageref*{nt:Ylm}} \\[5pt]
+$P_\ell$ & Degree-$\ell$ Legendre polynomial normalized by $P_\ell(1)=1$ & \cref{sec:setup} & \hyperref[nt:Pl]{p.~\pageref*{nt:Pl}} \\[5pt]
+${}_{-2}Y_{\ell m}$ & Orthonormal spin-weight $-2$ spherical harmonics & \cref{sec:setup} & \hyperref[nt:sYlm]{p.~\pageref*{nt:sYlm}} \\[5pt]
+$\mathcal{F}$ & Nonnegative Borel radiation-energy measure on $S^2$ & \cref{sec:setup} & \hyperref[nt:Fflux]{p.~\pageref*{nt:Fflux}} \\[5pt]
+$E_\rad$ & Total radiated gravitational-wave energy $\mathcal{F}(S^2)$ & \cref{sec:setup} & \hyperref[nt:Erad]{p.~\pageref*{nt:Erad}} \\[5pt]
+$E_\Pl$ & Planck energy $\sqrt{\hbar c^5/G}$ & \cref{sec:setup} & \hyperref[nt:EPl]{p.~\pageref*{nt:EPl}} \\[5pt]
+$\mathcal{K}$ & Dimensionless Christodoulou angular integral operator & \cref{sec:setup} & \hyperref[nt:Kop]{p.~\pageref*{nt:Kop}} \\[5pt]
+$\|g\|_\rms$ & Sky-averaged root-mean-square norm $(4\pi)^{-1/2}\|g\|_{L^2(S^2)}$ & \cref{sec:setup} & \hyperref[nt:hrms]{p.~\pageref*{nt:hrms}} \\[5pt]
+$J_\ell$ & Zonal Legendre-derivative integral $\int_{-1}^1(1+x)(1-x^2)P_\ell''\,dx$ & \cref{sec:spectral} & \hyperref[lem:jl4]{p.~\pageref*{lem:jl4}} \\[5pt]
+$\kappa_\ell$ & Exact singular values $4\pi[(\ell-1)\ell(\ell+1)(\ell+2)]^{-1/2}$ of $\mathcal{K}$ & \cref{sec:spectral} & \hyperref[eq:K_eigenvalues]{p.~\pageref*{eq:K_eigenvalues}} \\[5pt]
+$a_{\ell m}$ & Scalar spherical harmonic moments of radiation measure $\mathcal{F}$ & \cref{sec:spectral} & \hyperref[nt:alm]{p.~\pageref*{nt:alm}} \\[5pt]
+$\mathcal{F}_\BBH$ & Quasi-circular $(2,\pm 2)$ binary black-hole radiation flux & \cref{sec:spectral} & \hyperref[eq:bbh_exact]{p.~\pageref*{eq:bbh_exact}} \\[5pt]
+$\eta_\BBH$ & Quasi-circular BBH memory efficiency ratio $10801/211680$ & \cref{sec:spectral} & \hyperref[eq:bbh_exact]{p.~\pageref*{eq:bbh_exact}} \\[5pt]
+$\gamma$ & Angular separation $\arccos(\hat{n}_1\cdot\hat{n}_2)\in[0,\pi]$ & \cref{sec:gram_spin} & \hyperref[nt:gamma]{p.~\pageref*{nt:gamma}} \\[5pt]
+$u$ & Half-angle variable $\sin^2(\gamma/2)$ in the Gram kernel & \cref{sec:gram_spin} & \hyperref[nt:ugram]{p.~\pageref*{nt:ugram}} \\[5pt]
+$G(\gamma)$ & Normalized Christodoulou Gram kernel $\frac{1}{3}-\frac{1}{6}u+u\ln u$ & \cref{sec:gram_spin} & \hyperref[nt:Ggram]{p.~\pageref*{nt:Ggram}} \\[5pt]
+$G_\even(\gamma)$ & Parity-even Gram kernel $\frac{1}{4}-\frac{1}{2}H_2(u)$ & \cref{sec:gram_spin} & \hyperref[nt:Geven]{p.~\pageref*{nt:Geven}} \\[5pt]
+$G_\odd(\gamma)$ & Parity-odd recoil Gram kernel $\frac{1}{2}(G(u)-G(1-u))$ & \cref{sec:gram_spin} & \hyperref[nt:Geven]{p.~\pageref*{nt:Geven}} \\[5pt]
+$H_2(u)$ & Natural-logarithm binary Shannon entropy & \cref{sec:gram_spin} & \hyperref[nt:H2bin]{p.~\pageref*{nt:H2bin}} \\[5pt]
+$W_{-1},W_0$ & Real lower and principal branches of Lambert-$W$ function & \cref{sec:gram_spin} & \hyperref[nt:LambertW]{p.~\pageref*{nt:LambertW}} \\[5pt]
+$\mathbf{P}_\rad$ & Total radiated gravitational-wave linear momentum & \cref{sec:gram_spin} & \hyperref[nt:Prad]{p.~\pageref*{nt:Prad}} \\[5pt]
+$\alpha_{\mathrm{rec}}$ & Dimensionless linear-momentum recoil fraction $c\|\mathbf{P}_\rad\|/E_\rad$ & \cref{sec:gram_spin} & \hyperref[nt:arec]{p.~\pageref*{nt:arec}} \\[5pt]
+$\mathcal{P}_4$ & Fourth-order elliptic operator $\Delta_{S^2}(\Delta_{S^2}+2)$ on $S^2$ & \cref{sec:gram_spin} & \hyperref[nt:P4op]{p.~\pageref*{nt:P4op}} \\[5pt]
+$L^2_{\STF}(S^2)$ & Hilbert space of real symmetric trace-free 2-tensors on $S^2$ & \cref{sec:gram_spin} & \hyperref[nt:L2STF]{p.~\pageref*{nt:L2STF}} \\[5pt]
+$\mathcal{D}_{AB}$ & Trace-free Hessian operator $D_A D_B - \frac{1}{2}q_{AB}\Delta_{S^2}$ & \cref{sec:gram_spin} & \hyperref[nt:DAB]{p.~\pageref*{nt:DAB}} \\[5pt]
+$\mathcal{D}^{\mathrm{sym}}$ & Conformal Killing operator from $TS^2$ to $L^2_{\STF}(S^2)$ & \cref{sec:gram_spin} & \hyperref[nt:Dsym]{p.~\pageref*{nt:Dsym}} \\[5pt]
+$X_{\ell m}^A$ & Orthonormal magnetic-parity divergence-free vector harmonics & \cref{sec:gram_spin} & \hyperref[nt:XlmTB]{p.~\pageref*{nt:XlmTB}} \\[5pt]
+$T_{\ell m,AB}^B$ & Orthonormal magnetic-parity STF tensor harmonics & \cref{sec:gram_spin} & \hyperref[nt:XlmTB]{p.~\pageref*{nt:XlmTB}} \\[5pt]
+$T_{\ell m,AB}^E$ & Orthonormal electric-parity STF tensor harmonics & \cref{sec:gram_spin} & \hyperref[nt:XlmTB]{p.~\pageref*{nt:XlmTB}} \\[5pt]
+$\mathcal{S}_{AB}$ & Integrated magnetic-parity spin-memory shear tensor & \cref{sec:gram_spin} & \hyperref[nt:SAB]{p.~\pageref*{nt:SAB}} \\[5pt]
+$\mathcal{S}_\mem$ & Complex spin-weight $-2$ spin-memory projection $\bar{m}^A\bar{m}^B\mathcal{S}_{AB}$ & \cref{sec:gram_spin} & \hyperref[nt:Smem]{p.~\pageref*{nt:Smem}} \\[5pt]
+$\mathcal{J}^\perp_A$ & Divergence-free magnetic angular-momentum flux density & \cref{sec:gram_spin} & \hyperref[nt:Jperp]{p.~\pageref*{nt:Jperp}} \\[5pt]
+$\mathcal{K}_B$ & Magnetic-parity spin-memory operator on $L^2_{\mathrm{div}=0,\ell\ge 2}$ & \cref{sec:gram_spin} & \hyperref[nt:KBop]{p.~\pageref*{nt:KBop}} \\[5pt]
+$j_{\ell m}$ & Magnetic vector harmonic moments $\langle X_{\ell m},\mathcal{J}^\perp\rangle$ & \cref{sec:gram_spin} & \hyperref[nt:jlm]{p.~\pageref*{nt:jlm}} \\[5pt]
+$\lambda_\ell^B$ & Spin-memory singular values $[(\ell-1)(\ell+2)]^{-1/2}$ & \cref{sec:gram_spin} & \hyperref[nt:lamEB]{p.~\pageref*{nt:lamEB}} \\[5pt]
+$\lambda_\ell^E$ & Displacement-memory singular values $[(\ell-1)\ell(\ell+1)(\ell+2)]^{-1/2}$ & \cref{sec:gram_spin} & \hyperref[nt:lamEB]{p.~\pageref*{nt:lamEB}} \\[5pt]
+$N_{\Delta,AB}$ & Difference Bondi news tensor $N_{AB}^{(1)}-N_{AB}^{(2)}$ & \cref{sec:decoherence} & \hyperref[nt:NDab]{p.~\pageref*{nt:NDab}} \\[5pt]
+$\omega_\IR$ & Infrared angular-frequency cutoff on $\scri$ & \cref{sec:decoherence} & \hyperref[nt:omegaIR]{p.~\pageref*{nt:omegaIR}} \\[5pt]
+$\|N_\Delta\|_{\AS,\omega_\IR}$ & Cutoff Ashtekar--Streubel one-graviton norm of $N_\Delta$ & \cref{sec:decoherence} & \hyperref[nt:ASnorm]{p.~\pageref*{nt:ASnorm}} \\[5pt]
+$w(u)$ & Unit-integral real Bondi news pulse profile & \cref{sec:decoherence} & \hyperref[nt:wpulse]{p.~\pageref*{nt:wpulse}} \\[5pt]
+$\tau_\eff$ & Effective Frullani ultraviolet pulse timescale & \cref{sec:decoherence} & \hyperref[nt:taueff]{p.~\pageref*{nt:taueff}} \\[5pt]
+$R_w(\omega_\IR)$ & Exact Frullani infrared remainder integral & \cref{sec:decoherence} & \hyperref[nt:Rw]{p.~\pageref*{nt:Rw}} \\[5pt]
+$\gamma_E$ & Euler--Mascheroni constant & \cref{sec:decoherence} & \hyperref[nt:gammaE]{p.~\pageref*{nt:gammaE}} \\[5pt]
+$M$ & Rest mass of accelerated body in linear memory & \cref{sec:decoherence} & \hyperref[nt:Mmass]{p.~\pageref*{nt:Mmass}} \\[5pt]
+$\beta$ & Relativistic velocity ratio $v/c\in(0,1)$ & \cref{sec:decoherence} & \hyperref[nt:vbeta]{p.~\pageref*{nt:vbeta}} \\[5pt]
+$\gamma_L$ & Special-relativistic Lorentz factor $(1-\beta^2)^{-1/2}$ & \cref{sec:decoherence} & \hyperref[nt:gammaL]{p.~\pageref*{nt:gammaL}} \\[5pt]
+$I_\vel(\beta)$ & Exact all-velocity linear-memory angular integral & \cref{sec:decoherence} & \hyperref[nt:Ivel]{p.~\pageref*{nt:Ivel}} \\[5pt]
+$M_\Pl$ & Planck mass $E_\Pl/c^2=\sqrt{\hbar c/G}$ & \cref{sec:decoherence} & \hyperref[nt:MPl]{p.~\pageref*{nt:MPl}} \\[5pt]
+$\tau$ & Characteristic memory rise timescale & \cref{sec:snr_stacking} & \hyperref[nt:taurise]{p.~\pageref*{nt:taurise}} \\[5pt]
+$\Delta h$ & Asymptotic gravitational-wave memory step amplitude & \cref{sec:snr_stacking} & \hyperref[nt:deltah]{p.~\pageref*{nt:deltah}} \\[5pt]
+$S_n(f)$ & One-sided interferometric noise power spectral density & \cref{sec:snr_stacking} & \hyperref[nt:Snf]{p.~\pageref*{nt:Snf}} \\[5pt]
+$f_\low$ & Low-frequency detector seismic cutoff & \cref{sec:snr_stacking} & \hyperref[nt:flow]{p.~\pageref*{nt:flow}} \\[5pt]
+$\rho_\mem(\tau)$ & Finite-band matched-filter memory SNR & \cref{sec:snr_stacking} & \hyperref[nt:rhomem]{p.~\pageref*{nt:rhomem}} \\[5pt]
+$S_0$ & Constant white-noise spectral density level & \cref{sec:snr_stacking} & \hyperref[nt:S0]{p.~\pageref*{nt:S0}} \\[5pt]
+$x$ & Dimensionless finite-band roll-off variable $2\pi^2 f_\low\tau$ & \cref{sec:snr_stacking} & \hyperref[nt:xroll]{p.~\pageref*{nt:xroll}} \\[5pt]
+$S_{\min}$ & Lower bound on $S_n(f)$ over $[f_\low,\infty)$ & \cref{sec:snr_stacking} & \hyperref[nt:Smin]{p.~\pageref*{nt:Smin}} \\[5pt]
+$f_{\mathrm{knee}}$ & Finite-band memory roll-off knee frequency $(2\pi^2\tau)^{-1}$ & \cref{sec:snr_stacking} & \hyperref[nt:fknee]{p.~\pageref*{nt:fknee}} \\[5pt]
+$Y_k$ & Independent unit-variance matched-filter statistic of event $k$ & \cref{sec:snr_stacking} & \hyperref[nt:Yk]{p.~\pageref*{nt:Yk}} \\[5pt]
+$N$ & Number of binary black-hole events in a stacked catalog & \cref{sec:snr_stacking} & \hyperref[nt:Ncat]{p.~\pageref*{nt:Ncat}} \\[5pt]
+$\rho_k$ & Single-event memory SNR of catalog event $k$ & \cref{sec:snr_stacking} & \hyperref[nt:rhok]{p.~\pageref*{nt:rhok}} \\[5pt]
+$P_0,P_\coh,P_\incoh$ & Null, coherent, and sign-unresolved catalog laws & \cref{sec:snr_stacking} & \hyperref[nt:P0Pincoh]{p.~\pageref*{nt:P0Pincoh}} \\[5pt]
+$\Lambda_\incoh$ & Exact incoherent catalog likelihood ratio $dP_\incoh/dP_0$ & \cref{sec:snr_stacking} & \hyperref[nt:LamIncoh]{p.~\pageref*{nt:LamIncoh}} \\[5pt]
+$\chi^2(P_\incoh\|P_0)$ & Pearson $\chi^2$ divergence between $P_\incoh$ and $P_0$ & \cref{sec:snr_stacking} & \hyperref[nt:chi2div]{p.~\pageref*{nt:chi2div}} \\[5pt]
+$\alpha$ & False-alarm significance level $\E_{P_0}[\phi]$ of a test & \cref{sec:snr_stacking} & \hyperref[nt:alphafa]{p.~\pageref*{nt:alphafa}} \\[5pt]
+$T_\quadt$ & Locally optimal quadratic catalog statistic $\sum\rho_k^2(Y_k^2-1)$ & \cref{sec:snr_stacking} & \hyperref[nt:Tquad]{p.~\pageref*{nt:Tquad}} \\[5pt]
+$z$ & Cosmological redshift of the coalescing binary & \cref{sec:hawking_bench} & \hyperref[nt:zred]{p.~\pageref*{nt:zred}} \\[5pt]
+$M_\tot$ & Detector-frame total initial binary black-hole mass $(1+z)M_\tot^{\mathrm{src}}$ & \cref{sec:hawking_bench} & \hyperref[nt:Mtot]{p.~\pageref*{nt:Mtot}} \\[5pt]
+$\eta$ & Symmetric binary mass ratio $M_1 M_2/M_\tot^2$ & \cref{sec:hawking_bench} & \hyperref[nt:etasym]{p.~\pageref*{nt:etasym}} \\[5pt]
+$\chi_1,\chi_2,\chi_f$ & Dimensionless initial and final Kerr spin parameters & \cref{sec:hawking_bench} & \hyperref[nt:chispin]{p.~\pageref*{nt:chispin}} \\[5pt]
+$\varepsilon_\rad$ & Radiated gravitational-wave energy fraction $E_\rad/(M_\tot c^2)$ & \cref{sec:hawking_bench} & \hyperref[nt:epsrad]{p.~\pageref*{nt:epsrad}} \\[5pt]
+$\varepsilon_{\max}(\eta,\chi)$ & Hawking area-theorem ceiling on $\varepsilon_\rad$ & \cref{sec:hawking_bench} & \hyperref[nt:epsmax]{p.~\pageref*{nt:epsmax}} \\[5pt]
+$D_L$ & Luminosity distance to the coalescing binary & \cref{sec:hawking_bench} & \hyperref[nt:DL]{p.~\pageref*{nt:DL}} \\
+\end{longtable}
+}
+
+\end{document}
