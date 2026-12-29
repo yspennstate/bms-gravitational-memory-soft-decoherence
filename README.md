@@ -23,7 +23,7 @@ This repository contains the LaTeX source, compiled PDF, $65$-digit `python-flin
 ## Repository Contents
 
 - `tex/main.tex` — LaTeX manuscript source with linked table of notation.
-- `tex/main.pdf` — Compiled PDF manuscript.
+- [`tex/main.pdf`](tex/main.pdf) — Compiled PDF manuscript.
 - `tex/figures/fig01_*.pdf` through `fig12_*.pdf` — All 12 vector PDF figures.
 - `code/verify_and_plot.py` — Self-contained verification and figure generation script (requires `numpy`, `scipy`, `matplotlib`, and `python-flint`).
 - `data/verification_summary.json` — Machine-readable double-precision and 65-digit ARB verification summary.
